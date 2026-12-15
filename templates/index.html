@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>حذف پس‌زمینه تصاویر</title>
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='favicon.svg') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="12" height="12" rx="3"></rect>
+            <path d="M9 21h9a3 3 0 0 0 3-3V9"></path>
+            <path d="M7 7l4 4"></path>
+            <path d="M7 11l4-4"></path>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>حذف پس‌زمینه تصاویر</h1>
+          <p><span class="mono">media</span> <span class="arrow">→</span> <span class="mono">export</span><span class="dot-sep">·</span>مدل <span class="mono">{{ model_name }}</span></p>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <button id="modelPill" class="model-pill loading" type="button" title="وضعیت مدل">
+          <span class="pill-dot"></span>
+          <span id="modelPillText">در حال آماده‌سازی مدل…</span>
+        </button>
+        <button id="rescanBtn" class="btn ghost" type="button">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12a9 9 0 1 1-2.64-6.36"></path>
+            <path d="M21 3v6h-6"></path>
+          </svg>
+          بازخوانی پوشه
+        </button>
+      </div>
+    </header>
+
+    <section class="progress-card">
+      <div class="progress-top">
+        <div class="progress-labels">
+          <span class="eyebrow">پیشرفت بررسی</span>
+          <span id="progressText" class="progress-text">در حال بارگذاری…</span>
+        </div>
+        <div id="countChips" class="chips" aria-live="polite"></div>
+      </div>
+      <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressTrack">
+        <div id="progressBar" class="progress-bar"></div>
+      </div>
+    </section>
+
+    <main class="workspace">
+      <section class="viewer card">
+        <div class="stage" id="stage">
+          <img id="previewImage" class="preview-image" alt="" draggable="false">
+
+          <div id="stageEmpty" class="stage-state hidden">
+            <div class="state-icon">🗂️</div>
+            <h2>هیچ تصویری پیدا نشد</h2>
+            <p>تصاویر را داخل پوشه <span class="mono">media</span> بگذارید و دکمه بازخوانی را بزنید. زیرپوشه‌ها هم به‌صورت بازگشتی بررسی می‌شوند.</p>
+            <button id="emptyRescanBtn" class="btn secondary" type="button">بازخوانی پوشه</button>
+          </div>
+
+          <div id="stageDone" class="stage-state hidden">
+            <div class="state-icon success">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 6 9 17l-5-5"></path>
+              </svg>
+            </div>
+            <h2>همه تصاویر بررسی شدند</h2>
+            <p>نتیجه‌ها با همان ساختار پوشه‌ای در <span class="mono">export</span> ذخیره شده‌اند.</p>
+            <div id="doneStats" class="done-stats"></div>
+            <div class="done-actions">
+              <button id="reviewBtn" class="btn secondary" type="button">مرور تصاویر</button>
+              <button id="doneRescanBtn" class="btn ghost" type="button">بازخوانی پوشه</button>
+            </div>
+          </div>
+
+          <div id="stageOverlay" class="stage-overlay hidden">
+            <div class="spinner" aria-hidden="true"></div>
+            <p id="overlayTitle" class="overlay-title">در حال حذف پس‌زمینه…</p>
+            <p id="overlaySub" class="overlay-sub"></p>
+            <p id="overlayElapsed" class="overlay-elapsed"></p>
+          </div>
+
+          <div id="resultFlash" class="result-flash hidden" role="status"></div>
+          <span id="statusBadge" class="status-badge hidden"></span>
+        </div>
+
+        <div id="filebar" class="filebar">
+          <div class="filepath" dir="ltr">
+            <span id="fileDir" class="file-dir"></span><strong id="fileName" class="file-name">—</strong>
+          </div>
+          <div id="outputLine" class="output-line hidden" dir="rtl">
+            <span class="output-label">خروجی:</span>
+            <span id="outputPath" class="mono output-value" dir="ltr"></span>
+          </div>
+        </div>
+
+        <div id="actions" class="actions">
+          <button id="removeBtn" class="btn primary" type="button" disabled>
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3v3"></path>
+              <path d="m5.6 5.6 2.1 2.1"></path>
+              <path d="M3 12h3"></path>
+              <path d="M19 12h2"></path>
+              <path d="M12 19v2"></path>
+              <path d="M9.5 9.5a4 4 0 0 1 5 0"></path>
+              <path d="M8 14a5 5 0 0 1 8 0"></path>
+            </svg>
+            حذف پس‌زمینه <kbd>Y</kbd>
+          </button>
+          <button id="skipBtn" class="btn secondary" type="button" disabled>
+            رد کردن (کپی اصلی) <kbd>N</kbd>
+          </button>
+          <button id="resetBtn" class="btn ghost danger hidden" type="button">
+            تغییر تصمیم
+          </button>
+        </div>
+        <p id="hint" class="hint">تصاویر JPG و BMP به‌صورت PNG ذخیره می‌شوند تا شفافیت حفظ شود. با کلیدهای <kbd>Y</kbd> و <kbd>N</kbd> هم می‌توانید انتخاب کنید.</p>
+      </section>
+
+      <aside class="queue card">
+        <div class="queue-head">
+          <h2>صف تصاویر</h2>
+          <span id="queueCount" class="queue-count"></span>
+        </div>
+        <div id="queueFilters" class="queue-filters" role="group" aria-label="فیلتر وضعیت تصاویر"></div>
+        <div id="queueList" class="queue-list"></div>
+      </aside>
+    </main>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+  <noscript>
+    <div class="noscript">برای استفاده از این صفحه باید جاوااسکریپت فعال باشد.</div>
+  </noscript>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

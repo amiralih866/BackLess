@@ -1,0 +1,9 @@
+.venv
+.idea
+.vscode
+
+media
+backup
+export
+
+.rembg_state.json
