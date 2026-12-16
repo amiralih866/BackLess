@@ -5,9 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>حذف پس‌زمینه تصاویر</title>
   <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='favicon.svg') }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
+  <div class="aura" aria-hidden="true">
+    <span class="orb orb-1"></span>
+    <span class="orb orb-2"></span>
+    <span class="orb orb-3"></span>
+  </div>
+
   <div class="app">
     <header class="topbar">
       <div class="brand">
@@ -21,12 +30,12 @@
         </div>
         <div class="brand-text">
           <h1>حذف پس‌زمینه تصاویر</h1>
-          <p><span class="mono">media</span> <span class="arrow">→</span> <span class="mono">export</span><span class="dot-sep">·</span>مدل <span class="mono">{{ model_name }}</span></p>
+          <p><span class="mono">media</span> <span class="arrow">→</span> <span class="mono">export</span><span class="dot-sep">·</span>مدل <span id="brandModelName" class="mono">{{ model_name }}</span></p>
         </div>
       </div>
 
       <div class="top-actions">
-        <button id="modelPill" class="model-pill loading" type="button" title="وضعیت مدل">
+        <button id="modelPill" class="model-pill loading" type="button" title="مدیریت و دانلود مدل‌ها">
           <span class="pill-dot"></span>
           <span id="modelPillText">در حال آماده‌سازی مدل…</span>
         </button>
@@ -46,7 +55,10 @@
           <span class="eyebrow">پیشرفت بررسی</span>
           <span id="progressText" class="progress-text">در حال بارگذاری…</span>
         </div>
-        <div id="countChips" class="chips" aria-live="polite"></div>
+        <div class="progress-side">
+          <div id="countChips" class="chips" aria-live="polite"></div>
+          <span id="progressPercent" class="progress-percent">۰٪</span>
+        </div>
       </div>
       <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressTrack">
         <div id="progressBar" class="progress-bar"></div>
@@ -102,6 +114,10 @@
         </div>
 
         <div id="actions" class="actions">
+          <label class="model-picker" for="imageModelSelect" title="مدل مورد استفاده برای همین تصویر">
+            <span class="model-picker-label">مدل این تصویر</span>
+            <select id="imageModelSelect" class="model-select" aria-label="مدل حذف پس‌زمینه برای این تصویر"></select>
+          </label>
           <button id="removeBtn" class="btn primary" type="button" disabled>
             <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M12 3v3"></path>
@@ -135,7 +151,23 @@
     </main>
   </div>
 
-  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+  <div id="modelModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modelModalTitle">
+    <div id="modelModalBackdrop" class="modal-backdrop"></div>
+    <div class="modal-panel" role="document">
+      <div class="modal-head">
+        <div>
+          <h2 id="modelModalTitle">مدل‌های حذف پس‌زمینه</h2>
+          <p class="modal-sub">مدل پیش‌فرض را انتخاب کنید یا مدل‌های دیگر را برای استفاده دانلود کنید.</p>
+        </div>
+        <button id="modelModalClose" class="btn ghost modal-close" type="button" aria-label="بستن">✕</button>
+      </div>
+      <div id="modelDevice" class="model-device"></div>
+      <p class="modal-hint">فقط مدل پیش‌فرض یا مدلی که با دکمه‌ی دانلود انتخاب می‌کنید دریافت می‌شود؛ همه‌ی مدل‌ها به‌صورت خودکار دانلود نمی‌شوند.</p>
+      <div id="modelList" class="model-list"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <noscript>
     <div class="noscript">برای استفاده از این صفحه باید جاوااسکریپت فعال باشد.</div>
   </noscript>
