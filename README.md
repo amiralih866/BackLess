@@ -1,43 +1,107 @@
-# Rembg Studio (Backless)
+# Rembg Studio
 
-صفحه‌ی تعاملی برای حذف پس‌زمینه‌ی تصاویر با چند مدل مختلف. معماری قبلی که فقط به `isnet-general-use` و کتابخانه‌ی `rembg` وابسته بود با یک موتور ماژولار جایگزین شده است:
+An interactive web application for high-quality background removal with multiple selectable models. Rembg Studio replaces the legacy `rembg` / `isnet-general-use`-only stack with a modular engine that supports ONNX and PyTorch backends, automatic GPU acceleration, per-image model selection, and batch processing.
 
-- چند مدل قابل انتخاب و دانلود از داخل مرورگر (`BEN2`، `BiRefNet General`، `BRIA RMBG 2.0`، `BiRefNet HR` / `HR-Matting` و `IS-Net` برای مقایسه).
-- انتخاب مدل برای هر تصویر به‌صورت جداگانه.
-- بارگذاری مدل در پس‌زمینه، کش کردن مدل‌ها و تخلیه‌ی خودکار مدل‌های قدیمی برای کنترل حافظه.
-- اجرای خودکار روی GPU در صورت وجود `onnxruntime-gpu` و بازگشت خودکار به CPU.
-- خروجی RGBA با حفظ کامل ابعاد و نسبت تصویر اصلی.
-- پردازش ایمن تصاویر بزرگ و خطاهای واضح.
+- Multiple models selectable and downloadable from the browser (`BEN2`, `BiRefNet General`, `BRIA RMBG 2.0`, `BiRefNet HR` / `HR-Matting`, and legacy `IS-Net`).
+- Per-image model selection and processing options.
+- Background model loading, session caching, and automatic eviction of old models to control memory usage.
+- Automatic GPU execution when `onnxruntime-gpu` is available, with seamless fallback to CPU.
+- RGBA output that preserves the original image dimensions and aspect ratio.
+- Safe handling of large images with clear error messages.
+- Batch "remove background" and "keep original" workflows with resumable progress.
 
-پیش‌فرض پروژه مدل `ben2` است (دلایل انتخاب و نتایج مقایسه در [`benchmark/results/report.md`](benchmark/results/report.md) آمده است).
+The default model is `ben2` (selection rationale and benchmark comparisons are available in [`benchmark/results/report.md`](benchmark/results/report.md)).
 
-## نصب
+## Table of Contents
 
-با `uv` (وابستگی‌های اصلی: Flask، ONNX Runtime، Pillow، NumPy، SciPy و PyMatting):
+- [Requirements](#requirements)
+- [Installation](#installation)
+  - [Using uv (recommended)](#using-uv-recommended)
+  - [Using pip and a virtual environment](#using-pip-and-a-virtual-environment)
+  - [Optional: high-resolution PyTorch models](#optional-high-resolution-pytorch-models)
+  - [GPU acceleration](#gpu-acceleration)
+- [Quick Start](#quick-start)
+- [Usage](#usage)
+  - [Working with models in the browser](#working-with-models-in-the-browser)
+  - [Image workflow](#image-workflow)
+- [Models and Licenses](#models-and-licenses)
+- [Configuration](#configuration)
+- [Advanced Processing](#advanced-processing)
+- [API Reference](#api-reference)
+- [Benchmarking](#benchmarking)
+- [Testing](#testing)
+- [Production Deployment](#production-deployment)
+- [Project Structure](#project-structure)
+- [Troubleshooting](#troubleshooting)
+- [License](#license)
+
+## Requirements
+
+- **Python 3.12+**
+- **Operating system:** Linux, macOS, or Windows
+- **Memory:** at least 4 GB RAM recommended (more for the larger models)
+- **Disk space:** ~1 GB for the default model; additional space for each optional model
+- **GPU (optional):** NVIDIA GPU with a CUDA/cuDNN-compatible driver for `onnxruntime-gpu` or PyTorch CUDA
+
+Core dependencies: Flask, ONNX Runtime, Pillow, NumPy, SciPy, PyMatting, and ONNX.
+
+## Installation
+
+### Using uv (recommended)
+
+[uv](https://docs.astral.sh/uv/) manages the virtual environment and lockfile automatically:
 
 ```bash
+git clone <your-repository-url>
+cd rembg
 uv sync
 ```
 
-یا در محیط مجازی موجود:
+Activate the environment if you prefer to run commands without the `uv run` prefix:
 
 ```bash
+source .venv/bin/activate
+```
+
+Alternatively, install into an existing virtual environment:
+
+```bash
+uv venv
 uv pip install -e .
 ```
 
-افزونه‌ی اختیاری برای مدل‌های `BiRefNet HR` و `BiRefNet HR-Matting` (نیازمند PyTorch):
+### Using pip and a virtual environment
+
+```bash
+python -m venv .venv
+source .venv/bin/activate        # Linux/macOS
+# .venv\Scripts\activate         # Windows
+pip install --upgrade pip
+pip install -e .
+```
+
+### Optional: high-resolution PyTorch models
+
+`BiRefNet HR` and `BiRefNet HR-Matting` require PyTorch and the extra `hr` dependency group:
 
 ```bash
 uv pip install -e ".[hr]"
-# روی CPU می‌توانید torch را از ایندکس CPU نصب کنید:
-# uv pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+# or, with pip:
+pip install -e ".[hr]"
 ```
 
-> اگر قبلاً از نسخه‌ی قدیمی استفاده می‌کردید، مدل `isnet-general-use` موجود در `~/.rembg/models` به‌صورت خودکار شناسایی می‌شود و نیازی به دانلود دوباره ندارد.
+On CPU-only machines, install the CPU wheels of PyTorch first:
 
-### GPU (اختیاری)
+```bash
+uv pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+uv pip install -e ".[hr]"
+```
 
-کد به‌صورت خودکار `CUDAExecutionProvider` را در صورت موجود بودن انتخاب می‌کند و هنگام خطا به CPU برمی‌گردد. برای فعال‌سازی GPU باید بسته‌ی `onnxruntime` را با نسخه‌ی GPU هماهنگ با CUDA/cuDNN سیستم جایگزین کنید. کتابخانه‌های CUDA را می‌توان از طریق چرخ‌های pip نصب کرد (در این پروژه با این ترکیب تست شده است):
+> If you previously used the original `rembg` application, an existing `isnet-general-use` model in `~/.rembg/models` is detected automatically and does not need to be downloaded again.
+
+### GPU acceleration
+
+The application automatically selects `CUDAExecutionProvider` when available and falls back to CPU on failure. To enable GPU execution, replace `onnxruntime` with the GPU package matching your CUDA/cuDNN version. CUDA libraries can be installed from pip wheels (this combination is tested with the project):
 
 ```bash
 uv pip uninstall onnxruntime
@@ -46,160 +110,336 @@ uv pip install onnxruntime-gpu==1.22.0 \
   nvidia-cufft-cu12 nvidia-curand-cu12 nvidia-cuda-nvrtc-cu12 nvidia-nvjitlink-cu12
 ```
 
-`onnxruntime-gpu` جدیدتر (مثلاً 1.32) به CUDA 13 نیاز دارد؛ در آن صورت نسخه‌های CUDA 13 را نصب کنید (`nvidia-cuda-runtime nvidia-cublas nvidia-cudnn-cu13 nvidia-cufft nvidia-cuda-nvrtc nvidia-nvjitlink nvidia-curand`). برنامه خودش کتابخانه‌های NVIDIA را پیش از ساخت نشست CUDA با `onnxruntime.preload_dlls()` بارگذاری می‌کند و نیازی به تنظیم دستی `LD_LIBRARY_PATH` نیست.
+Newer `onnxruntime-gpu` releases (for example, 1.32) require CUDA 13. In that case, install the CUDA 13 packages instead (`nvidia-cuda-runtime nvidia-cublas nvidia-cudnn-cu13 nvidia-cufft nvidia-cuda-nvrtc nvidia-nvjitlink nvidia-curand`).
 
-> نکته‌ی مهم درباره‌ی BEN2 و CUDA: فایل ONNX مدل BEN2 در داخل گراف از FP16 استفاده می‌کند و روی برخی کارت‌ها با CUDA مقدارهای NaN تولید می‌کند (روی CPU درست کار می‌کند). برنامه در اولین اجرای BEN2 روی GPU یک نسخه‌ی FP32 مشتق‌شده در `~/.backless/models/BEN2_Base.fp32.onnx` می‌سازد و از آن استفاده می‌کند؛ این کار دانلود اضافه ندارد و فقط یک‌بار انجام می‌شود. روی CPU همچنان از فایل اصلی استفاده می‌شود.
+The application preloads NVIDIA libraries with `onnxruntime.preload_dlls()` before creating a CUDA session, so manual `LD_LIBRARY_PATH` configuration is not required.
 
-برای مدل‌های HR نیز در صورت نصب نسخه‌ی CUDA از PyTorch، به‌صورت خودکار از GPU استفاده می‌شود و در غیر این صورت CPU. با متغیر `BACKLESS_DEVICE=cpu` می‌توانید اجرا روی CPU را اجبار کنید.
+Verify that ONNX Runtime sees the GPU:
 
-### انتخاب کارت گرافیک در سیستم چندکارته
+```bash
+.venv/bin/python -c "import onnxruntime as ort; print(ort.get_available_providers())"
+```
 
-اگر دو یا چند کارت گرافیک دارید، ابتدا شماره‌ی کارت‌ها را ببینید:
+The output must include `CUDAExecutionProvider`. If it only lists `CPUExecutionProvider`, install an `onnxruntime-gpu` build compatible with your CUDA/cuDNN version.
+
+> **Important note about BEN2 and CUDA:** The BEN2 ONNX file uses FP16 inside the graph, which can produce `NaN` outputs on some GPUs under CUDA (it works correctly on CPU). On the first GPU run of BEN2, the application derives an FP32 copy at `~/.backless/models/BEN2_Base.fp32.onnx` and uses it from then on. This requires no extra download and happens only once. CPU execution continues to use the original file.
+
+HR models automatically use the GPU when a CUDA-enabled PyTorch build is installed, and CPU otherwise. Set `BACKLESS_DEVICE=cpu` to force CPU execution.
+
+#### Selecting a GPU on multi-GPU systems
+
+First list the available GPUs and their indices:
 
 ```bash
 nvidia-smi -L
 nvidia-smi --query-gpu=index,name,memory.total,compute_cap --format=csv,noheader
 ```
 
-کارتی که حافظه (VRAM) بیشتر و Compute Capability بالاتری دارد مناسب‌تر است (مثلاً RTX 4070 با ۱۲ گیگابایت نسبت به GTX 1650 با ۴ گیگابایت). سپس شماره‌ی آن کارت (ستون `index`، از ۰ شروع می‌شود) را تنظیم کنید:
+Prefer the card with more VRAM and a higher compute capability (for example, an RTX 4070 with 12 GB over a GTX 1650 with 4 GB). Then set the GPU index (the `index` column, starting at `0`):
 
 ```bash
-# مثلاً اجرا روی کارت دوم
+# Run on the second GPU
 BACKLESS_GPU_ID=1 .venv/bin/python main.py
 
-# یا در شل
+# Or via shell environment variables
 export BACKLESS_GPU_ID=1
-export BACKLESS_DEVICE=auto   # auto یا cuda هر دو دستگاه انتخاب‌شده را استفاده می‌کنند
+export BACKLESS_DEVICE=auto   # both "auto" and "cuda" use the selected device
 .venv/bin/python main.py
 ```
 
-- برای مدل‌های ONNX، `BACKLESS_GPU_ID` به‌صورت `device_id` به `CUDAExecutionProvider` داده می‌شود.
-- برای مدل‌های HR (PyTorch)، از `torch.cuda.set_device(BACKLESS_GPU_ID)` استفاده می‌شود.
-- اگر شماره‌ی کارت نامعتبر باشد یا `onnxruntime-gpu` نصب نباشد، برنامه هشدار می‌دهد و به‌صورت خودکار روی CPU ادامه می‌دهد.
-- بررسی کنید که ONNX Runtime نسخه‌ی GPU را می‌بیند:
-  ```bash
-  .venv/bin/python -c "import onnxruntime as ort; print(ort.get_available_providers())"
-  ```
-  خروجی باید شامل `CUDAExecutionProvider` باشد. در غیر این صورت فقط `CPUExecutionProvider` را نشان می‌دهد و باید `onnxruntime-gpu` سازگار با CUDA/cuDNN نصب شود.
-- اگر از `CUDA_VISIBLE_DEVICES` استفاده می‌کنید، آن متغیر ایندکس‌ها را بازنویسی می‌کند (مثلاً `CUDA_VISIBLE_DEVICES=1` کارت فیزیکی ۱ را به ایندکس ۰ تبدیل می‌کند). در آن حالت `BACKLESS_GPU_ID=0` بگذارید و هر دو متغیر را هم‌زمان ناهماهنگ تنظیم نکنید.
+- For ONNX models, `BACKLESS_GPU_ID` is passed as `device_id` to `CUDAExecutionProvider`.
+- For HR (PyTorch) models, `torch.cuda.set_device(BACKLESS_GPU_ID)` is used.
+- An invalid GPU index or a missing `onnxruntime-gpu` package produces a warning and automatically falls back to CPU.
+- If you use `CUDA_VISIBLE_DEVICES`, that variable remaps indices (for example, `CUDA_VISIBLE_DEVICES=1` exposes physical GPU 1 as index 0). In that case set `BACKLESS_GPU_ID=0` and do not set both variables inconsistently.
 
-## اجرا
+## Quick Start
 
 ```bash
 .venv/bin/python main.py
-# یا:
-.venv/bin/python app.py
 ```
 
-سپس `http://127.0.0.1:8000` را باز کنید (مرورگر به‌صورت خودکار باز می‌شود). گزینه‌ها:
+Open `http://127.0.0.1:8000` in your browser. The browser opens automatically unless `--no-browser` is passed. Place images you want to process in the `media/` directory; the application scans them recursively.
+
+Options:
 
 ```bash
 .venv/bin/python main.py --port 8100 --no-browser --model ben2
 ```
 
-## کار با مدل‌ها در مرورگر
-
-- **دکمه‌ی وضعیت مدل** در نوار بالا (pill) وضعیت مدل پیش‌فرض را نشان می‌دهد؛ با کلیک روی آن پنجره‌ی «مدل‌های حذف پس‌زمینه» باز می‌شود.
-- در این پنجره همه‌ی مدل‌ها با حجم، مجوز، توضیح، وضعیت دانلود/بارگذاری و دکمه‌ی **دانلود** (آیکون دانلود) نمایش داده می‌شوند. پیشرفت دانلود به‌صورت زنده نشان داده می‌شود.
-- مدل‌های دانلودشده را می‌توانید با دکمه‌ی «انتخاب به‌عنوان پیش‌فرض» به‌عنوان مدل پیش‌فرض تنظیم کنید.
-- کنار دکمه‌های هر تصویر، منوی **«مدل این تصویر»** قرار دارد؛ برای هر تصویر می‌توانید مدل متفاوتی انتخاب کنید. مدل انتخابی در درخواست `/api/process` ارسال و در وضعیت همان تصویر ذخیره می‌شود.
-- اگر مدل پیش‌فرض هنوز دانلود نشده باشد (یا با `--model` مدلی انتخاب شود که دانلود نشده)، دانلود آن در پس‌زمینه آغاز می‌شود و در نوار وضعیت نمایش داده می‌شود.
-- **هیچ مدلی به‌صورت گروهی دانلود نمی‌شود**؛ فقط مدل پیش‌فرض در صورت نبود و مدل‌هایی که کاربر روی دکمه‌ی دانلود آن‌ها کلیک کند دریافت می‌شوند. باز کردن فهرست مدل‌ها یا فراخوانی `/api/models` هیچ دانلودی را شروع نمی‌کند.
-
-## مدل‌ها و مجوزها
-
-| کلید | مدل | حجم تقریبی | مجوز | استفاده‌ی تجاری |
-|---|---|---|---|---|
-| `ben2` | BEN2 (Background Erase Network, Base) | 213 MB | MIT | بله |
-| `birefnet-general` | BiRefNet General | 928 MB | MIT | بله |
-| `bria-rmbg` | BRIA RMBG 2.0 | 977 MB | BRIA RMBG 2.0 (CC BY-NC 4.0) | **خیر** — نیازمند مجوز BRIA |
-| `birefnet-hr` | BiRefNet HR | 424 MB + PyTorch | MIT | بله |
-| `birefnet-hr-matting` | BiRefNet HR-Matting | 424 MB + PyTorch | MIT | بله |
-| `isnet-general-use` | IS-Net General (قدیمی) | 171 MB | Apache-2.0 | بله |
-
-نکته‌های مجوز:
-- `BRIA RMBG 2.0` طبق مدل‌کارت رسمی با مجوز غیرتجاری `CC BY-NC 4.0` منتشر شده است؛ برای استقرار تجاری باید مجوز جداگانه از BRIA بگیرید.
-- مدل‌های `BEN2` (نسخه‌ی Base) و `BiRefNet` با مجوز MIT هستند. نسخه‌ی تجاری/سرویس BEN2 جداگانه است؛ لایسنس وزن‌های عمومی MIT است.
-- همیشه قبل از استقرار تجاری، متن مجوز نسخه‌ی مشخص مدل را دوباره بررسی کنید.
-
-مدل‌ها در `~/.backless/models` (قابل تغییر با `BACKLESS_MODEL_DIR`) ذخیره می‌شوند و با چک‌سام (SHA-256/MD5) بررسی می‌شوند. برای URLهای HuggingFace در صورت خطای شبکه، آینه‌ی `hf-mirror.com` نیز به‌صورت خودکار امتحان می‌شود.
-
-## پیکربندی
-
-همه‌ی تنظیمات با متغیرهای محیطی قابل تغییرند (فایل `.env` به‌طور خودکار خوانده نمی‌شود؛ در شل یا IDE تنظیم کنید):
-
-| متغیر | پیش‌فرض | توضیح |
+| Flag | Default | Description |
 |---|---|---|
-| `BACKLESS_MODEL` | `ben2` | مدل پیش‌فرض |
-| `BACKLESS_MODEL_DIR` | `~/.backless/models` | مسیر کش مدل‌ها |
-| `BACKLESS_DEVICE` | `auto` | `auto` / `cpu` / `cuda` |
-| `BACKLESS_GPU_ID` | `0` | شماره‌ی کارت گرافیک فیزیکی (طبق `nvidia-smi -L`)؛ مثلاً `1` برای کارت دوم |
-| `BACKLESS_MAX_CACHED_MODELS` | `1` | حداکثر مدل‌های بارگذاری‌شده هم‌زمان (مدل‌های سنگین چند گیگابایت RAM می‌گیرند) |
-| `BACKLESS_MAX_PIXELS` | `100000000` | سقف ابعاد تصویر (۱۰۰ مگاپیکسل)؛ تصاویر بزرگ‌تر با خطای 413 رد می‌شوند |
-| `BACKLESS_THREADS` | `0` | تعداد تردهای ONNX Runtime (۰ = پیش‌فرض) |
-| `BACKLESS_CPU_MEM_ARENA` | `false` | خاموش بودن arena حافظه‌ی CPU را حدود نصف می‌کند و کمی کندتر است |
-| `BACKLESS_EDGE_REFINE` | `auto` | `off` / `auto` / `on` — هموارسازی لبه با guided filter در وضوح اصلی |
-| `BACKLESS_DECONTAMINATE` | `auto` | `off` / `auto` / `on` — حذف رنگ پس‌زمینه‌ی قبلی از پیکسل‌های نیمه‌شفاف (pymatting ML) |
-| `BACKLESS_MATTING` | `false` | alpha matting با `pymatting` (کند؛ در تست‌ها به‌طور پیش‌فرض سود نشان نداد) |
-| `BACKLESS_HIGH_RES` | `off` | `off` / `auto` / `on` — استنتاج کاشی‌کاشی (tiled) برای تصاویر بزرگ |
-| `BACKLESS_HIGH_RES_MIN_PIXELS` | `3000000` | آستانه‌ی حالت `auto` |
-| `BACKLESS_TILE_SIZE` | `1024` | اندازه‌ی کاشی |
-| `BACKLESS_TILE_OVERLAP` | `128` | هم‌پوشانی کاشی‌ها |
-| `BACKLESS_MAX_TILES` | `16` | سقف تعداد کاشی‌ها برای کنترل زمان/حافظه |
-| `BACKLESS_HR_INPUT_SIZE` | `1024` | وضوح ورودی مدل‌های HR؛ برای کیفیت بیشینه `2048` (بسیار کندتر و پرحافظه‌تر) |
+| `--host` | `127.0.0.1` | Interface to bind |
+| `--port` | `8000` | Port to listen on |
+| `--no-browser` | off | Do not open the browser automatically |
+| `--model` | `ben2` | Default model key (overrides `BACKLESS_MODEL`) |
 
-## پردازش پیشرفته
+You can also launch the application with `python app.py` or `python main.py`.
 
-موارد زیر پیاده‌سازی و روی تصاویر مصنوعی با alpha واقعی و تصاویر واقعی بررسی شدند (جزئیات در گزارش بنچمارک):
+## Usage
 
-- **پالایش لبه با guided filter** (`edge_refine`): فقط وقتی تصویر از رزولوشن ورودی مدل بزرگ‌تر باشد (وضوح کامل) اجرا می‌شود؛ لبه‌ی ماسک را با لبه‌های تصویر اصلی هم‌تراز می‌کند.
-- **Decontamination** (`decontaminate`): با `pymatting.estimate_foreground_ml` رنگ پیش‌زمینه را از پیکسل‌های نیمه‌شفاف بازیابی می‌کند تا هاله/فِرِنگ پس‌زمینه‌ی قدیمی روی پس‌زمینه‌ی جدید دیده نشود؛ در حالت `auto` فقط وقتی پیکسل نیمه‌شفاف وجود دارد اجرا می‌شود.
-- **Tiled inference** (`high_res`): برای تصاویر بزرگ‌تر از آستانه، مدل روی کاشی‌های با وضوح اصلی با هم‌پوشانی اجرا و با ماسک سراسری ترکیب می‌شود. پیش‌فرض خاموش است چون روی CPU می‌تواند چند برابر زمان بگیرد.
-- **Alpha matting با pymatting** (`matting`): اختیاری و پیش‌فرض خاموش؛ روی تست مصنوعی با رشته‌های نازک، خطای لبه را افزایش داد و حدود ۱۰ ثانیه برای ۱۰۲۴×۱۰۲۴ طول کشید.
-- **حفاظت از شفافیت و لبه**: آلفای اصلی تصویر در آلفای خروجی ضرب می‌شود، رزولوشن/نسبت اصلی حفظ می‌شود و RGB پیکسل‌های کاملاً مات دست‌نخورده می‌ماند.
+### Working with models in the browser
 
-## API
+- The **model status pill** in the top bar shows the state of the default model. Click it to open the **"Background Removal Models"** dialog.
+- The dialog lists every model with its size, license, description, download/load status, and a **Download** button. Download progress is shown live.
+- Downloaded models can be set as the default using **"Set as default"**.
+- Each image has an **"Image model"** selector so different images can use different models. The selected model is sent in the `/api/process` request and stored with the image state.
+- If the default model is not downloaded yet (or `--model` selects a model that is not downloaded), its download starts in the background and is shown in the status bar.
+- **Models are never downloaded in bulk.** Only the default model (when missing) and models for which the user clicks the Download button are fetched. Opening the model list or calling `/api/models` never starts a download.
 
-API قبلی حفظ شده و سازگار است:
+### Image workflow
 
-- `GET /`, `GET /api/state`, `GET /api/status`, `POST /api/rescan`, `POST /api/process`, `POST /api/skip`, `POST /api/reset`, `POST /api/model/retry` مثل قبل کار می‌کنند.
-- `POST /api/process` علاوه بر `path`، فیلد اختیاری `model` و `options` را می‌پذیرد:
-  ```json
-  {
-    "path": "products/photo.jpg",
-    "model": "ben2",
-    "options": {"edge_refine": "auto", "decontaminate": "auto", "high_res": "off"}
+- Put source images in `media/` (subdirectories are preserved).
+- For each image, choose **Remove background** or **Keep original**; skipped images are copied unchanged to `export/`.
+- Processed images are written to `export/` with the same relative path as the source.
+- Use **Bulk** actions to process or copy multiple images in one job, with live progress and cancellation support.
+- Progress is persisted in `.rembg_state.json`; restarting the application does not re-ask about already-reviewed images.
+- If a source file changes, its state is reset on **Rescan folder**.
+- **Change decision** clears an image's state and removes its previous output so it can be processed again.
+- One image is processed at a time; the loaded model stays cached between requests.
+
+## Models and Licenses
+
+| Key | Model | Approx. size | License | Commercial use |
+|---|---|---|---|---|
+| `ben2` | BEN2 (Background Erase Network, Base) | 213 MB | MIT | Yes |
+| `birefnet-general` | BiRefNet General | 928 MB | MIT | Yes |
+| `bria-rmbg` | BRIA RMBG 2.0 | 977 MB | BRIA RMBG 2.0 (CC BY-NC 4.0) | **No** — requires a commercial license from BRIA |
+| `birefnet-hr` | BiRefNet HR | 424 MB + PyTorch | MIT | Yes |
+| `birefnet-hr-matting` | BiRefNet HR-Matting | 424 MB + PyTorch | MIT | Yes |
+| `isnet-general-use` | IS-Net General (legacy) | 171 MB | Apache-2.0 | Yes |
+
+License notes:
+
+- `BRIA RMBG 2.0` is released under the non-commercial `CC BY-NC 4.0` license according to its official model card. Commercial deployment requires a separate license from BRIA.
+- `BEN2` (Base) and `BiRefNet` weights are MIT-licensed. BEN2's commercial service offering is separate; the public weights are MIT.
+- Always re-check the license text of the specific model version before commercial deployment.
+
+Models are cached under `~/.backless/models` (configurable with `BACKLESS_MODEL_DIR`) and verified with checksums (SHA-256/MD5). For HuggingFace URLs, the `hf-mirror.com` mirror is also tried automatically on network errors.
+
+## Configuration
+
+All settings are overridable through environment variables. A `.env` file is **not** loaded automatically; set variables in your shell, service manager, or IDE.
+
+| Variable | Default | Description |
+|---|---|---|
+| `BACKLESS_MODEL` | `ben2` | Default model key |
+| `BACKLESS_MODEL_DIR` | `~/.backless/models` | Model cache directory |
+| `BACKLESS_DEVICE` | `auto` | `auto`, `cpu`, or `cuda` |
+| `BACKLESS_GPU_ID` | `0` | Physical GPU index (matching `nvidia-smi -L`), e.g. `1` for the second GPU |
+| `BACKLESS_MAX_CACHED_MODELS` | `1` | Maximum number of simultaneously loaded models (large models can use several GB of RAM) |
+| `BACKLESS_MAX_PIXELS` | `100000000` | Maximum image dimensions in pixels (100 MP); larger images are rejected with HTTP 413 |
+| `BACKLESS_THREADS` | `0` | ONNX Runtime thread count (`0` = runtime default) |
+| `BACKLESS_CPU_MEM_ARENA` | `false` | Disabling the CPU memory arena roughly halves peak memory at a small speed cost |
+| `BACKLESS_EDGE_REFINE` | `auto` | `off`, `auto`, or `on` — guided-filter edge refinement at full resolution |
+| `BACKLESS_DECONTAMINATE` | `auto` | `off`, `auto`, or `on` — remove old background color from semi-transparent pixels (PyMatting ML) |
+| `BACKLESS_MATTING` | `false` | Alpha matting with `pymatting` (slow; did not show a benefit by default in tests) |
+| `BACKLESS_HIGH_RES` | `off` | `off`, `auto`, or `on` — tiled inference for large images |
+| `BACKLESS_HIGH_RES_MIN_PIXELS` | `3000000` | Threshold for `high_res=auto` |
+| `BACKLESS_TILE_SIZE` | `1024` | Tile size |
+| `BACKLESS_TILE_OVERLAP` | `128` | Tile overlap |
+| `BACKLESS_MAX_TILES` | `16` | Maximum tile count to bound time and memory |
+| `BACKLESS_HR_INPUT_SIZE` | `1024` | Input resolution for HR models; set to `2048` for maximum quality (much slower and more memory-intensive) |
+
+## Advanced Processing
+
+The following stages are implemented and evaluated on synthetic images with ground-truth alpha and real images (details in the benchmark report):
+
+- **Guided-filter edge refinement** (`edge_refine`): runs only when the image is larger than the model input resolution (full resolution); aligns mask edges with the source image edges.
+- **Decontamination** (`decontaminate`): uses `pymatting.estimate_foreground_ml` to recover foreground color in semi-transparent pixels so old background halos/fringes do not show against new backgrounds. In `auto` mode it runs only when semi-transparent pixels exist.
+- **Tiled inference** (`high_res`): for images above the threshold, runs the model on overlapping full-resolution tiles and blends them with a global mask. Off by default because it can multiply CPU time severalfold.
+- **Alpha matting with PyMatting** (`matting`): optional and off by default; on a synthetic test with thin strands it increased edge error and took about 10 seconds for 1024×1024.
+- **Transparency and edge preservation**: original image alpha is multiplied into the output alpha, original resolution/aspect ratio is preserved, and RGB values of fully opaque pixels remain untouched.
+
+## API Reference
+
+The legacy API is preserved for compatibility.
+
+| Method | Endpoint | Description |
+|---|---|---|
+| `GET` | `/` | Web UI |
+| `GET` | `/api/state` | Current image list, statuses, and counts |
+| `GET` | `/api/status` | Processing status, active model, and model list |
+| `GET` | `/api/models` | Model list with download/load state, device, and settings |
+| `POST` | `/api/models/download` | Start a background download: `{"model": "birefnet-general"}` |
+| `POST` | `/api/models/select` | Select default model (must be downloaded): `{"model": "ben2"}` |
+| `POST` | `/api/rescan` | Rescan `media/` and reset changed files |
+| `POST` | `/api/process` | Process one image |
+| `POST` | `/api/skip` | Keep an image unchanged |
+| `POST` | `/api/reset` | Reset an image decision and remove its output |
+| `POST` | `/api/bulk/start` | Start a batch job |
+| `GET` | `/api/bulk/status` | Batch job progress |
+| `POST` | `/api/bulk/cancel` | Cancel the running batch job |
+| `POST` | `/api/model/retry` | Retry loading a failed model |
+
+### Processing a single image
+
+`POST /api/process` accepts `path`, an optional `model`, and optional `options`:
+
+```json
+{
+  "path": "products/photo.jpg",
+  "model": "ben2",
+  "options": {
+    "edge_refine": "auto",
+    "decontaminate": "auto",
+    "high_res": "off"
   }
-  ```
-- مسیرهای جدید مدیریت مدل:
-  - `GET /api/models` — فهرست مدل‌ها، وضعیت دانلود/بارگذاری، دستگاه و تنظیمات
-  - `POST /api/models/download` با `{"model": "birefnet-general"}` — شروع دانلود در پس‌زمینه
-  - `POST /api/models/select` با `{"model": "ben2"}` — انتخاب مدل پیش‌فرض (باید دانلود شده باشد)
+}
+```
 
-## بنچمارک
+Typical responses:
+
+- `404` if the image path is missing
+- `409` with `code: "model_not_downloaded"` if the selected model is not downloaded
+- `413` if the image exceeds `BACKLESS_MAX_PIXELS`
+
+### Selecting a default model
 
 ```bash
-# مقایسه‌ی مدل‌های اصلی روی تصاویر واقعی و مصنوعی (هر مدل در پروسه‌ی جداگانه)
+curl -X POST http://127.0.0.1:8000/api/models/select \
+  -H "Content-Type: application/json" \
+  -d '{"model": "birefnet-general"}'
+```
+
+## Benchmarking
+
+```bash
+# Compare the main models on real and synthetic images (each model in a separate process)
 .venv/bin/python benchmark/run_benchmark.py --mode models
 
-# شامل کردن مدل‌های HR (نیازمند افزونه‌ی hr؛ روی زیرمجموعه‌ی تصاویر اجرا می‌شود)
+# Include HR models (requires the hr extra; runs on a subset of images)
 .venv/bin/python benchmark/run_benchmark.py --mode models --include-hr
 
-# بررسی پردازش‌های پیشرفته با مدل انتخاب‌شده
+# Evaluate advanced processing with a specific model
 .venv/bin/python benchmark/run_benchmark.py --mode advanced --advanced-model ben2
 ```
 
-خروجی‌ها در `benchmark/results/` ذخیره می‌شوند: `results.json`، `report.md` و تصاویر مقایسه در `sheets/`. تصاویر مصنوعی با alpha واقعی با `benchmark/synthetic/generate.py` بازتولید می‌شوند.
+Outputs are written to `benchmark/results/`: `results.json`, `report.md`, and comparison sheets under `sheets/`. Synthetic images with ground-truth alpha can be regenerated with `benchmark/synthetic/generate.py`.
 
-## نگهداری و تست‌ها
+## Testing
+
+Run the fast unit and API tests (no model downloads required):
 
 ```bash
 .venv/bin/python -m unittest tests.test_core -v
+.venv/bin/python -m unittest tests.test_api -v
 ```
 
-## نکته‌ها
+Or run the full test suite:
 
-- پیشرفت کار در `.rembg_state.json` ذخیره می‌شود؛ با بستن و باز کردن دوباره‌ی برنامه، تصاویر بررسی‌شده دوباره پرسیده نمی‌شوند.
-- اگر فایل منبع تغییر کند، وضعیت آن در «بازخوانی پوشه» ریست می‌شود.
-- دکمه‌ی «تغییر تصمیم» وضعیت یک تصویر را پاک می‌کند و خروجی قبلی آن را هم حذف می‌کند تا دوباره پردازش شود.
-- هر بار یک تصویر پردازش می‌شود؛ مدل بارگذاری‌شده بین درخواست‌ها کش می‌ماند (بارگذاری مجدد در هر درخواست انجام نمی‌شود).
+```bash
+.venv/bin/python -m unittest discover -s tests -v
+```
+
+## Production Deployment
+
+Rembg Studio is designed as a single-process, local-first application. Keep these constraints in mind when deploying it behind a reverse proxy or on a server:
+
+- **Run exactly one application process.** Model cache, bulk-job state, and processing locks live in memory, and state is persisted to `.rembg_state.json`. Multiple worker processes would duplicate model memory and conflict on state and output files.
+- **Use the built-in server only for local or trusted-network use.** For a production server, expose the app through a reverse proxy (Nginx, Caddy, Traefik) and keep the upstream bound to `127.0.0.1` or a private network:
+
+  ```bash
+  .venv/bin/python main.py --host 127.0.0.1 --port 8000 --no-browser
+  ```
+
+  The built-in Flask server is threaded and suitable for small teams, but it is not hardened for direct public exposure.
+- **Persist data volumes.** Back up and mount these paths when running in a container or ephemeral environment:
+  - `media/` — source images
+  - `export/` — generated outputs
+  - `.rembg_state.json` — review/bulk state
+  - `~/.backless/models/` (or `BACKLESS_MODEL_DIR`) — downloaded models
+- **Pre-download models at startup.** To avoid a large first-request delay, select and download the models you need before serving traffic (for example via `POST /api/models/download` and waiting for status), and consider setting `BACKLESS_MODEL` in the service environment.
+- **Limit memory.** Keep `BACKLESS_MAX_CACHED_MODELS=1` unless the host has ample RAM/VRAM. Set `BACKLESS_MAX_PIXELS` to a value appropriate for your workload to reject oversized uploads early.
+- **Security.** The app has no built-in authentication and serves files from `media/` and `export/`. Put it behind an authenticated reverse proxy or VPN before exposing it, and restrict access to trusted users.
+- **Process manager.** Use systemd or a container supervisor with a restart policy. Ensure the working directory is the project root so relative paths (`media/`, `export/`, `.rembg_state.json`) resolve correctly.
+
+Example systemd unit:
+
+```ini
+[Unit]
+Description=Rembg Studio
+After=network.target
+
+[Service]
+WorkingDirectory=/opt/rembg
+Environment=BACKLESS_DEVICE=auto
+Environment=BACKLESS_MODEL=ben2
+ExecStart=/opt/rembg/.venv/bin/python /opt/rembg/main.py --host 127.0.0.1 --port 8000 --no-browser
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
+```
+
+## Project Structure
+
+```text
+.
+├── app.py                  # Flask app, routes, state, bulk jobs, CLI entrypoint
+├── main.py                 # Launcher for the Flask app
+├── backless/               # Background-removal engine
+│   ├── config.py           # Environment-driven settings
+│   ├── downloads.py        # Model download manager with checksums and mirror fallback
+│   ├── errors.py           # Domain errors
+│   ├── onnx_convert.py     # FP16 → FP32 conversion for CUDA safety
+│   ├── pipeline.py         # Inference and post-processing pipeline
+│   ├── registry.py         # Model catalogue (URLs, licenses, sizes, metadata)
+│   └── runtime.py          # Model loading, caching, device selection
+├── templates/index.html    # Web UI
+├── static/                 # CSS, JS, favicon
+├── media/                  # Source images (ignored by git)
+├── export/                 # Generated outputs (ignored by git)
+├── benchmark/              # Reproducible quality/performance benchmark
+├── tests/                  # Unit and API tests
+├── pyproject.toml          # Dependencies and optional extras
+├── uv.lock                 # uv lockfile
+└── LICENSE                 # MIT license
+```
+
+## Troubleshooting
+
+### The GPU is not detected
+
+- Confirm `onnxruntime-gpu` is installed instead of `onnxruntime`:
+
+  ```bash
+  .venv/bin/python -c "import onnxruntime as ort; print(ort.get_available_providers())"
+  ```
+
+- Make sure the installed CUDA/cuDNN wheels match the `onnxruntime-gpu` release.
+- Check `nvidia-smi` for driver availability and GPU index.
+- Set `BACKLESS_DEVICE=cpu` to verify the app itself works independently of GPU setup.
+
+### BEN2 produces blank or NaN output on GPU
+
+The app should automatically create and use the FP32-derived model on the first GPU run. Verify that `~/.backless/models/BEN2_Base.fp32.onnx` exists and is writable; delete it to force regeneration if it was corrupted, and check that the model directory has enough free disk space.
+
+### Model download fails behind a network proxy
+
+HuggingFace downloads automatically retry via `hf-mirror.com`. If your network blocks both, download the model file manually and place it at the expected path under `~/.backless/models/` (or `BACKLESS_MODEL_DIR`), then restart the app. Checksums are verified against the registry in `backless/registry.py`.
+
+### Out-of-memory errors
+
+- Keep `BACKLESS_MAX_CACHED_MODELS=1`.
+- On CPU, `BACKLESS_CPU_MEM_ARENA=false` (the default) reduces peak memory.
+- Lower `BACKLESS_HR_INPUT_SIZE` and avoid `BACKLESS_HIGH_RES=on` for very large images.
+- Lower `BACKLESS_MAX_PIXELS` to cap accepted image sizes.
+
+### Images larger than expected are rejected
+
+Requests exceeding `BACKLESS_MAX_PIXELS` (default 100 MP) return HTTP 413 by design. Increase the value if your server has enough memory, or resize images before adding them to `media/`.
+
+### HR models are unavailable
+
+Install the optional PyTorch dependencies:
+
+```bash
+uv pip install -e ".[hr]"
+```
+
+The model dialog reports the missing extra when `requires_extra` is not installed.
+
+## License
+
+This project is licensed under the MIT License. See [`LICENSE`](LICENSE) for details. Model weights have their own licenses; see [Models and Licenses](#models-and-licenses).
