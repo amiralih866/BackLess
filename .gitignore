@@ -7,3 +7,8 @@ backup
 export
 
 .rembg_state.json
+
+benchmark/results/runs/
+benchmark/results/*.part
+__pycache__/
+*.pyc

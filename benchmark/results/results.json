@@ -1,0 +1,2209 @@
+{
+  "generated_at": "2026-12-16T09:32:25+00:00",
+  "environment": {
+    "python": "3.12.14",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+    "device": "auto",
+    "hr_input_size": 1024,
+    "cpu_mem_arena": false
+  },
+  "models": {
+    "ben2": {
+      "spec": {
+        "key": "ben2",
+        "title": "BEN2",
+        "subtitle": "Background Erase Network — Base",
+        "description": "مدل BEN2 با رفع‌کنندهٔ مبتنی بر اطمینان، برای مو، خز و لبه‌های ریز بسیار خوب عمل می‌کند؛ سبک‌تر از BiRefNet و مناسب پردازش روی CPU و GPU.",
+        "family": "BEN2",
+        "license": "MIT",
+        "license_note": "کد و وزن مدل پایه BEN2 با مجوز MIT منتشر شده است.",
+        "commercial_use": "yes",
+        "source_url": "https://huggingface.co/PramaLLC/BEN2/resolve/main/BEN2_Base.onnx",
+        "homepage_url": "https://github.com/PramaLLC/BEN2",
+        "backend": "onnx",
+        "input_size": 1024,
+        "requires_extra": null,
+        "size_bytes": 222932053,
+        "tags": [
+          "پیشنهادی",
+          "سبک‌تر",
+          "مو و خز"
+        ],
+        "notes": "مدل پیش‌فرض؛ تعادل خوب کیفیت، سرعت و مصرف حافظه.",
+        "is_default": true
+      },
+      "worker": {
+        "model": "ben2",
+        "config": "base",
+        "options": {
+          "edge_refine": "off",
+          "decontaminate": "off",
+          "matting": false,
+          "high_res": "off"
+        },
+        "hr_input_size": 1024,
+        "images": [
+          {
+            "name": "graphic_steering_wheel.jpg",
+            "stem": "graphic_steering_wheel",
+            "load_s": 0.0099,
+            "width": 836,
+            "height": 1200,
+            "pipeline_s": 9.8994,
+            "alpha_mean": 0.2655,
+            "semitransparent_fraction": 0.1193,
+            "rss_mb": 3807.6
+          },
+          {
+            "name": "large_product_2480x3508.png",
+            "stem": "large_product_2480x3508",
+            "load_s": 0.1492,
+            "width": 2480,
+            "height": 3508,
+            "pipeline_s": 10.8769,
+            "alpha_mean": 0.5998,
+            "semitransparent_fraction": 0.0206,
+            "rss_mb": 3943.4
+          },
+          {
+            "name": "multiple_glass_cups.png",
+            "stem": "multiple_glass_cups",
+            "load_s": 0.0299,
+            "width": 1024,
+            "height": 1024,
+            "pipeline_s": 9.5829,
+            "alpha_mean": 0.3115,
+            "semitransparent_fraction": 0.0489,
+            "rss_mb": 3943.4
+          },
+          {
+            "name": "portrait_avatar.jpg",
+            "stem": "portrait_avatar",
+            "load_s": 0.0025,
+            "width": 799,
+            "height": 799,
+            "pipeline_s": 12.4842,
+            "alpha_mean": 0.3693,
+            "semitransparent_fraction": 0.011,
+            "rss_mb": 3943.4
+          },
+          {
+            "name": "product_cherries_complex.webp",
+            "stem": "product_cherries_complex",
+            "load_s": 0.0133,
+            "width": 1024,
+            "height": 1024,
+            "pipeline_s": 11.981,
+            "alpha_mean": 0.3014,
+            "semitransparent_fraction": 0.045,
+            "rss_mb": 3943.4
+          },
+          {
+            "name": "product_pattern_clutter.jpg",
+            "stem": "product_pattern_clutter",
+            "load_s": 0.0045,
+            "width": 928,
+            "height": 1280,
+            "pipeline_s": 11.243,
+            "alpha_mean": 0.4502,
+            "semitransparent_fraction": 0.1293,
+            "rss_mb": 3943.4
+          },
+          {
+            "name": "product_white_bg_bottle.png",
+            "stem": "product_white_bg_bottle",
+            "load_s": 0.0199,
+            "width": 832,
+            "height": 1248,
+            "pipeline_s": 11.2516,
+            "alpha_mean": 0.3379,
+            "semitransparent_fraction": 0.011,
+            "rss_mb": 3943.4
+          },
+          {
+            "name": "public_plants_fine_detail.jpg",
+            "stem": "public_plants_fine_detail",
+            "load_s": 0.0378,
+            "width": 987,
+            "height": 1481,
+            "pipeline_s": 10.9258,
+            "alpha_mean": 0.3607,
+            "semitransparent_fraction": 0.3765,
+            "rss_mb": 3943.4
+          },
+          {
+            "name": "public_portrait_hair_1.jpg",
+            "stem": "public_portrait_hair_1",
+            "load_s": 0.0014,
+            "width": 600,
+            "height": 399,
+            "pipeline_s": 10.3647,
+            "alpha_mean": 0.1617,
+            "semitransparent_fraction": 0.016,
+            "rss_mb": 3943.4
+          },
+          {
+            "name": "public_portrait_hair_2.jpg",
+            "stem": "public_portrait_hair_2",
+            "load_s": 0.0026,
+            "width": 718,
+            "height": 478,
+            "pipeline_s": 10.5517,
+            "alpha_mean": 0.1238,
+            "semitransparent_fraction": 0.0054,
+            "rss_mb": 3943.4
+          },
+          {
+            "name": "synthetic_hair_fur.png",
+            "stem": "synthetic_hair_fur",
+            "load_s": 0.017,
+            "width": 1024,
+            "height": 1024,
+            "pipeline_s": 10.3154,
+            "alpha_mean": 0.0847,
+            "semitransparent_fraction": 0.0266,
+            "rss_mb": 3943.4
+          },
+          {
+            "name": "synthetic_semitransparent.png",
+            "stem": "synthetic_semitransparent",
+            "load_s": 0.0169,
+            "width": 1024,
+            "height": 1024,
+            "pipeline_s": 10.5396,
+            "alpha_mean": 0.0585,
+            "semitransparent_fraction": 0.3178,
+            "rss_mb": 3943.4
+          },
+          {
+            "name": "synthetic_similar_color.png",
+            "stem": "synthetic_similar_color",
+            "load_s": 0.0157,
+            "width": 1024,
+            "height": 1024,
+            "pipeline_s": 10.1914,
+            "alpha_mean": 0.1676,
+            "semitransparent_fraction": 0.0343,
+            "rss_mb": 3943.4
+          },
+          {
+            "name": "synthetic_multiple_objects.png",
+            "stem": "synthetic_multiple_objects",
+            "load_s": 0.0147,
+            "width": 1024,
+            "height": 1024,
+            "pipeline_s": 9.6148,
+            "alpha_mean": 0.2434,
+            "semitransparent_fraction": 0.0627,
+            "rss_mb": 3943.4
+          },
+          {
+            "name": "synthetic_complex_boundaries.png",
+            "stem": "synthetic_complex_boundaries",
+            "load_s": 0.0155,
+            "width": 1024,
+            "height": 1024,
+            "pipeline_s": 9.5536,
+            "alpha_mean": 0.2417,
+            "semitransparent_fraction": 0.0528,
+            "rss_mb": 3943.4
+          },
+          {
+            "name": "synthetic_large_fine_details.jpg",
+            "stem": "synthetic_large_fine_details",
+            "load_s": 0.0287,
+            "width": 2400,
+            "height": 1800,
+            "pipeline_s": 10.4035,
+            "alpha_mean": 0.1685,
+            "semitransparent_fraction": 0.0342,
+            "rss_mb": 3943.4
+          }
+        ],
+        "baseline_rss_mb": 58.3,
+        "load_seconds": 1.342,
+        "providers": [
+          "CPUExecutionProvider"
+        ],
+        "device": "cpu",
+        "rss_after_load_mb": 729.7,
+        "peak_rss_mb": 3943.4,
+        "finished_at": "2026-12-16T09:18:49+00:00"
+      },
+      "summary": {
+        "model": "ben2",
+        "config": "base",
+        "device": "cpu",
+        "providers": [
+          "CPUExecutionProvider"
+        ],
+        "load_seconds": 1.342,
+        "peak_rss_mb": 3943.4,
+        "rss_after_load_mb": 729.7,
+        "items_ok": 16,
+        "items_error": 0,
+        "avg_load_s": 0.024,
+        "avg_pipeline_s": 10.611,
+        "median_pipeline_s": 10.472,
+        "avg_pixels_mp": 1.64
+      },
+      "synthetic": {
+        "synthetic_hair_fur": {
+          "mae": 0.00574,
+          "boundary_mae": 0.24865,
+          "iou": 0.95659,
+          "sad": 0.06618,
+          "fg_color_mae": 22.852,
+          "fg_color_mae_raw": 22.852
+        },
+        "synthetic_semitransparent": {
+          "mae": 0.08763,
+          "boundary_mae": 0.28282,
+          "iou": 0.04848,
+          "sad": 0.89445,
+          "fg_color_mae": 58.479,
+          "fg_color_mae_raw": 58.479
+        },
+        "synthetic_similar_color": {
+          "mae": 0.00273,
+          "boundary_mae": 0.38292,
+          "iou": 0.99003,
+          "sad": 0.01608,
+          "fg_color_mae": 21.924,
+          "fg_color_mae_raw": 21.924
+        },
+        "synthetic_multiple_objects": {
+          "mae": 0.00353,
+          "boundary_mae": 0.25969,
+          "iou": 0.99299,
+          "sad": 0.01435,
+          "fg_color_mae": 35.724,
+          "fg_color_mae_raw": 35.724
+        },
+        "synthetic_complex_boundaries": {
+          "mae": 0.00543,
+          "boundary_mae": 0.15873,
+          "iou": 0.98311,
+          "sad": 0.02209,
+          "fg_color_mae": 33.352,
+          "fg_color_mae_raw": 33.352
+        },
+        "synthetic_large_fine_details": {
+          "mae": 0.00449,
+          "boundary_mae": 0.24822,
+          "iou": 0.98544,
+          "sad": 0.0263,
+          "fg_color_mae": 26.988,
+          "fg_color_mae_raw": 26.988
+        }
+      }
+    },
+    "birefnet-general": {
+      "spec": {
+        "key": "birefnet-general",
+        "title": "BiRefNet General",
+        "subtitle": "Bilateral Reference Network — General",
+        "description": "مدل عمومی BiRefNet با کیفیت بالا در جداکردن سوژه از پس‌زمینه‌های پیچیده و لبه‌های دقیق؛ سنگین‌تر و کندتر از BEN2.",
+        "family": "BiRefNet",
+        "license": "MIT",
+        "license_note": "کد و وزن مدل با مجوز MIT منتشر شده است.",
+        "commercial_use": "yes",
+        "source_url": "https://github.com/danielgatis/rembg/releases/download/v0.0.0/BiRefNet-general-epoch_244.onnx",
+        "homepage_url": "https://github.com/ZhengPeng7/BiRefNet",
+        "backend": "onnx",
+        "input_size": 1024,
+        "requires_extra": null,
+        "size_bytes": 972666916,
+        "tags": [
+          "کیفیت بالا",
+          "سنگین"
+        ],
+        "notes": "لبه‌های بسیار تمیز؛ روی CPU حدود دو برابر BEN2 زمان می‌برد.",
+        "is_default": false
+      },
+      "worker": {
+        "model": "birefnet-general",
+        "config": "base",
+        "options": {
+          "edge_refine": "off",
+          "decontaminate": "off",
+          "matting": false,
+          "high_res": "off"
+        },
+        "hr_input_size": 1024,
+        "images": [
+          {
+            "name": "graphic_steering_wheel.jpg",
+            "stem": "graphic_steering_wheel",
+            "load_s": 0.0047,
+            "width": 836,
+            "height": 1200,
+            "pipeline_s": 15.3093,
+            "alpha_mean": 0.2389,
+            "semitransparent_fraction": 0.0437,
+            "rss_mb": 7741.2
+          },
+          {
+            "name": "large_product_2480x3508.png",
+            "stem": "large_product_2480x3508",
+            "load_s": 0.1894,
+            "width": 2480,
+            "height": 3508,
+            "pipeline_s": 16.2922,
+            "alpha_mean": 0.6033,
+            "semitransparent_fraction": 0.0122,
+            "rss_mb": 7880.6
+          },
+          {
+            "name": "multiple_glass_cups.png",
+            "stem": "multiple_glass_cups",
+            "load_s": 0.0309,
+            "width": 1024,
+            "height": 1024,
+            "pipeline_s": 17.0822,
+            "alpha_mean": 0.3157,
+            "semitransparent_fraction": 0.0136,
+            "rss_mb": 7880.6
+          },
+          {
+            "name": "portrait_avatar.jpg",
+            "stem": "portrait_avatar",
+            "load_s": 0.002,
+            "width": 799,
+            "height": 799,
+            "pipeline_s": 14.8194,
+            "alpha_mean": 0.3721,
+            "semitransparent_fraction": 0.0108,
+            "rss_mb": 7880.6
+          },
+          {
+            "name": "product_cherries_complex.webp",
+            "stem": "product_cherries_complex",
+            "load_s": 0.0154,
+            "width": 1024,
+            "height": 1024,
+            "pipeline_s": 15.0916,
+            "alpha_mean": 0.307,
+            "semitransparent_fraction": 0.0295,
+            "rss_mb": 7880.6
+          },
+          {
+            "name": "product_pattern_clutter.jpg",
+            "stem": "product_pattern_clutter",
+            "load_s": 0.0051,
+            "width": 928,
+            "height": 1280,
+            "pipeline_s": 17.4799,
+            "alpha_mean": 0.4495,
+            "semitransparent_fraction": 0.0599,
+            "rss_mb": 7880.6
+          },
+          {
+            "name": "product_white_bg_bottle.png",
+            "stem": "product_white_bg_bottle",
+            "load_s": 0.0248,
+            "width": 832,
+            "height": 1248,
+            "pipeline_s": 14.597,
+            "alpha_mean": 0.3411,
+            "semitransparent_fraction": 0.0072,
+            "rss_mb": 7880.6
+          },
+          {
+            "name": "public_plants_fine_detail.jpg",
+            "stem": "public_plants_fine_detail",
+            "load_s": 0.0391,
+            "width": 987,
+            "height": 1481,
+            "pipeline_s": 14.8237,
+            "alpha_mean": 0.1911,
+            "semitransparent_fraction": 0.0207,
+            "rss_mb": 7880.6
+          },
+          {
+            "name": "public_portrait_hair_1.jpg",
+            "stem": "public_portrait_hair_1",
+            "load_s": 0.0013,
+            "width": 600,
+            "height": 399,
+            "pipeline_s": 16.6151,
+            "alpha_mean": 0.1649,
+            "semitransparent_fraction": 0.0198,
+            "rss_mb": 7880.6
+          },
+          {
+            "name": "public_portrait_hair_2.jpg",
+            "stem": "public_portrait_hair_2",
+            "load_s": 0.0024,
+            "width": 718,
+            "height": 478,
+            "pipeline_s": 18.0157,
+            "alpha_mean": 0.1254,
+            "semitransparent_fraction": 0.009,
+            "rss_mb": 7880.6
+          },
+          {
+            "name": "synthetic_hair_fur.png",
+            "stem": "synthetic_hair_fur",
+            "load_s": 0.0199,
+            "width": 1024,
+            "height": 1024,
+            "pipeline_s": 20.8145,
+            "alpha_mean": 0.0836,
+            "semitransparent_fraction": 0.0024,
+            "rss_mb": 7880.6
+          },
+          {
+            "name": "synthetic_semitransparent.png",
+            "stem": "synthetic_semitransparent",
+            "load_s": 0.0213,
+            "width": 1024,
+            "height": 1024,
+            "pipeline_s": 17.5931,
+            "alpha_mean": 0.2631,
+            "semitransparent_fraction": 0.0064,
+            "rss_mb": 7880.6
+          },
+          {
+            "name": "synthetic_similar_color.png",
+            "stem": "synthetic_similar_color",
+            "load_s": 0.0152,
+            "width": 1024,
+            "height": 1024,
+            "pipeline_s": 15.6232,
+            "alpha_mean": 0.1825,
+            "semitransparent_fraction": 0.0044,
+            "rss_mb": 7880.6
+          },
+          {
+            "name": "synthetic_multiple_objects.png",
+            "stem": "synthetic_multiple_objects",
+            "load_s": 0.0163,
+            "width": 1024,
+            "height": 1024,
+            "pipeline_s": 15.2738,
+            "alpha_mean": 0.246,
+            "semitransparent_fraction": 0.007,
+            "rss_mb": 7880.6
+          },
+          {
+            "name": "synthetic_complex_boundaries.png",
+            "stem": "synthetic_complex_boundaries",
+            "load_s": 0.0154,
+            "width": 1024,
+            "height": 1024,
+            "pipeline_s": 15.9893,
+            "alpha_mean": 0.2472,
+            "semitransparent_fraction": 0.0228,
+            "rss_mb": 7880.6
+          },
+          {
+            "name": "synthetic_large_fine_details.jpg",
+            "stem": "synthetic_large_fine_details",
+            "load_s": 0.0263,
+            "width": 2400,
+            "height": 1800,
+            "pipeline_s": 18.2857,
+            "alpha_mean": 0.1716,
+            "semitransparent_fraction": 0.0087,
+            "rss_mb": 7880.6
+          }
+        ],
+        "baseline_rss_mb": 406.9,
+        "load_seconds": 2.968,
+        "providers": [
+          "CPUExecutionProvider"
+        ],
+        "device": "cpu",
+        "rss_after_load_mb": 1878.4,
+        "peak_rss_mb": 7880.6,
+        "finished_at": "2026-12-16T09:23:20+00:00"
+      },
+      "summary": {
+        "model": "birefnet-general",
+        "config": "base",
+        "device": "cpu",
+        "providers": [
+          "CPUExecutionProvider"
+        ],
+        "load_seconds": 2.968,
+        "peak_rss_mb": 7880.6,
+        "rss_after_load_mb": 1878.4,
+        "items_ok": 16,
+        "items_error": 0,
+        "avg_load_s": 0.027,
+        "avg_pipeline_s": 16.482,
+        "median_pipeline_s": 16.141,
+        "avg_pixels_mp": 1.64
+      },
+      "synthetic": {
+        "synthetic_hair_fur": {
+          "mae": 0.00533,
+          "boundary_mae": 0.28633,
+          "iou": 0.95918,
+          "sad": 0.06156,
+          "fg_color_mae": 22.852,
+          "fg_color_mae_raw": 22.852
+        },
+        "synthetic_semitransparent": {
+          "mae": 0.16512,
+          "boundary_mae": 0.61906,
+          "iou": 0.01871,
+          "sad": 1.68552,
+          "fg_color_mae": 58.479,
+          "fg_color_mae_raw": 58.479
+        },
+        "synthetic_similar_color": {
+          "mae": 0.01293,
+          "boundary_mae": 0.1683,
+          "iou": 0.92879,
+          "sad": 0.07619,
+          "fg_color_mae": 21.924,
+          "fg_color_mae_raw": 21.924
+        },
+        "synthetic_multiple_objects": {
+          "mae": 0.00054,
+          "boundary_mae": 0.0815,
+          "iou": 0.997,
+          "sad": 0.00218,
+          "fg_color_mae": 35.724,
+          "fg_color_mae_raw": 35.724
+        },
+        "synthetic_complex_boundaries": {
+          "mae": 0.00328,
+          "boundary_mae": 0.11513,
+          "iou": 0.98996,
+          "sad": 0.01334,
+          "fg_color_mae": 33.352,
+          "fg_color_mae_raw": 33.352
+        },
+        "synthetic_large_fine_details": {
+          "mae": 0.00383,
+          "boundary_mae": 0.22778,
+          "iou": 0.98478,
+          "sad": 0.0224,
+          "fg_color_mae": 26.988,
+          "fg_color_mae_raw": 26.988
+        }
+      }
+    },
+    "bria-rmbg": {
+      "spec": {
+        "key": "bria-rmbg",
+        "title": "BRIA RMBG 2.0",
+        "subtitle": "BRIA Background Removal 2.0",
+        "description": "مدل RMBG 2.0 از BRIA با لبه‌های تمیز روی محصولات و پرتره. مجوز مدل غیرتجاری (CC BY-NC 4.0) است.",
+        "family": "RMBG",
+        "license": "BRIA RMBG 2.0 (CC BY-NC 4.0)",
+        "license_note": "استفادهٔ تجاری نیازمند مجوز جداگانه از BRIA است؛ مدل‌کارت لایسنس غیرتجاری BY-NC 4.0 را ذکر کرده است.",
+        "commercial_use": "no",
+        "source_url": "https://github.com/danielgatis/rembg/releases/download/v0.0.0/bria-rmbg-2.0.onnx",
+        "homepage_url": "https://huggingface.co/briaai/RMBG-2.0",
+        "backend": "onnx",
+        "input_size": 1024,
+        "requires_extra": null,
+        "size_bytes": 1024331469,
+        "tags": [
+          "کیفیت بالا",
+          "غیرتجاری"
+        ],
+        "notes": "برای استقرار تجاری مجوز BRIA را بررسی کنید.",
+        "is_default": false
+      },
+      "worker": {
+        "model": "bria-rmbg",
+        "config": "base",
+        "options": {
+          "edge_refine": "off",
+          "decontaminate": "off",
+          "matting": false,
+          "high_res": "off"
+        },
+        "hr_input_size": 1024,
+        "images": [
+          {
+            "name": "graphic_steering_wheel.jpg",
+            "stem": "graphic_steering_wheel",
+            "load_s": 0.0049,
+            "width": 836,
+            "height": 1200,
+            "pipeline_s": 18.0935,
+            "alpha_mean": 0.2559,
+            "semitransparent_fraction": 0.0134,
+            "rss_mb": 7839.7
+          },
+          {
+            "name": "large_product_2480x3508.png",
+            "stem": "large_product_2480x3508",
+            "load_s": 0.1342,
+            "width": 2480,
+            "height": 3508,
+            "pipeline_s": 20.9031,
+            "alpha_mean": 0.603,
+            "semitransparent_fraction": 0.0121,
+            "rss_mb": 7976.7
+          },
+          {
+            "name": "multiple_glass_cups.png",
+            "stem": "multiple_glass_cups",
+            "load_s": 0.025,
+            "width": 1024,
+            "height": 1024,
+            "pipeline_s": 17.9588,
+            "alpha_mean": 0.3142,
+            "semitransparent_fraction": 0.0146,
+            "rss_mb": 7976.7
+          },
+          {
+            "name": "portrait_avatar.jpg",
+            "stem": "portrait_avatar",
+            "load_s": 0.0026,
+            "width": 799,
+            "height": 799,
+            "pipeline_s": 18.7575,
+            "alpha_mean": 0.3721,
+            "semitransparent_fraction": 0.0126,
+            "rss_mb": 7976.7
+          },
+          {
+            "name": "product_cherries_complex.webp",
+            "stem": "product_cherries_complex",
+            "load_s": 0.0108,
+            "width": 1024,
+            "height": 1024,
+            "pipeline_s": 17.5444,
+            "alpha_mean": 0.3682,
+            "semitransparent_fraction": 0.0765,
+            "rss_mb": 7976.7
+          },
+          {
+            "name": "product_pattern_clutter.jpg",
+            "stem": "product_pattern_clutter",
+            "load_s": 0.004,
+            "width": 928,
+            "height": 1280,
+            "pipeline_s": 17.9894,
+            "alpha_mean": 0.4491,
+            "semitransparent_fraction": 0.0673,
+            "rss_mb": 7976.7
+          },
+          {
+            "name": "product_white_bg_bottle.png",
+            "stem": "product_white_bg_bottle",
+            "load_s": 0.0191,
+            "width": 832,
+            "height": 1248,
+            "pipeline_s": 18.4106,
+            "alpha_mean": 0.3401,
+            "semitransparent_fraction": 0.0099,
+            "rss_mb": 7976.7
+          },
+          {
+            "name": "public_plants_fine_detail.jpg",
+            "stem": "public_plants_fine_detail",
+            "load_s": 0.042,
+            "width": 987,
+            "height": 1481,
+            "pipeline_s": 18.3654,
+            "alpha_mean": 0.5007,
+            "semitransparent_fraction": 0.0319,
+            "rss_mb": 7976.7
+          },
+          {
+            "name": "public_portrait_hair_1.jpg",
+            "stem": "public_portrait_hair_1",
+            "load_s": 0.0016,
+            "width": 600,
+            "height": 399,
+            "pipeline_s": 16.7873,
+            "alpha_mean": 0.1635,
+            "semitransparent_fraction": 0.025,
+            "rss_mb": 7976.7
+          },
+          {
+            "name": "public_portrait_hair_2.jpg",
+            "stem": "public_portrait_hair_2",
+            "load_s": 0.0024,
+            "width": 718,
+            "height": 478,
+            "pipeline_s": 18.8198,
+            "alpha_mean": 0.1256,
+            "semitransparent_fraction": 0.0097,
+            "rss_mb": 7976.7
+          },
+          {
+            "name": "synthetic_hair_fur.png",
+            "stem": "synthetic_hair_fur",
+            "load_s": 0.0187,
+            "width": 1024,
+            "height": 1024,
+            "pipeline_s": 17.705,
+            "alpha_mean": 0.0833,
+            "semitransparent_fraction": 0.0028,
+            "rss_mb": 7976.7
+          },
+          {
+            "name": "synthetic_semitransparent.png",
+            "stem": "synthetic_semitransparent",
+            "load_s": 0.0174,
+            "width": 1024,
+            "height": 1024,
+            "pipeline_s": 18.1147,
+            "alpha_mean": 0.2714,
+            "semitransparent_fraction": 0.0085,
+            "rss_mb": 7976.7
+          },
+          {
+            "name": "synthetic_similar_color.png",
+            "stem": "synthetic_similar_color",
+            "load_s": 0.0165,
+            "width": 1024,
+            "height": 1024,
+            "pipeline_s": 18.0668,
+            "alpha_mean": 0.1822,
+            "semitransparent_fraction": 0.0048,
+            "rss_mb": 7976.7
+          },
+          {
+            "name": "synthetic_multiple_objects.png",
+            "stem": "synthetic_multiple_objects",
+            "load_s": 0.0163,
+            "width": 1024,
+            "height": 1024,
+            "pipeline_s": 18.5263,
+            "alpha_mean": 0.2685,
+            "semitransparent_fraction": 0.013,
+            "rss_mb": 7976.7
+          },
+          {
+            "name": "synthetic_complex_boundaries.png",
+            "stem": "synthetic_complex_boundaries",
+            "load_s": 0.0166,
+            "width": 1024,
+            "height": 1024,
+            "pipeline_s": 18.4895,
+            "alpha_mean": 0.2447,
+            "semitransparent_fraction": 0.0229,
+            "rss_mb": 7976.7
+          },
+          {
+            "name": "synthetic_large_fine_details.jpg",
+            "stem": "synthetic_large_fine_details",
+            "load_s": 0.0234,
+            "width": 2400,
+            "height": 1800,
+            "pipeline_s": 19.0113,
+            "alpha_mean": 0.1699,
+            "semitransparent_fraction": 0.0072,
+            "rss_mb": 7976.7
+          }
+        ],
+        "baseline_rss_mb": 407.8,
+        "load_seconds": 3.614,
+        "providers": [
+          "CPUExecutionProvider"
+        ],
+        "device": "cpu",
+        "rss_after_load_mb": 1633.7,
+        "peak_rss_mb": 7976.7,
+        "finished_at": "2026-12-16T09:28:22+00:00"
+      },
+      "summary": {
+        "model": "bria-rmbg",
+        "config": "base",
+        "device": "cpu",
+        "providers": [
+          "CPUExecutionProvider"
+        ],
+        "load_seconds": 3.614,
+        "peak_rss_mb": 7976.7,
+        "rss_after_load_mb": 1633.7,
+        "items_ok": 16,
+        "items_error": 0,
+        "avg_load_s": 0.022,
+        "avg_pipeline_s": 18.346,
+        "median_pipeline_s": 18.24,
+        "avg_pixels_mp": 1.64
+      },
+      "synthetic": {
+        "synthetic_hair_fur": {
+          "mae": 0.00543,
+          "boundary_mae": 0.28893,
+          "iou": 0.959,
+          "sad": 0.06261,
+          "fg_color_mae": 22.852,
+          "fg_color_mae_raw": 22.852
+        },
+        "synthetic_semitransparent": {
+          "mae": 0.17342,
+          "boundary_mae": 0.61749,
+          "iou": 0.01814,
+          "sad": 1.77023,
+          "fg_color_mae": 58.479,
+          "fg_color_mae_raw": 58.479
+        },
+        "synthetic_similar_color": {
+          "mae": 0.01302,
+          "boundary_mae": 0.16834,
+          "iou": 0.92867,
+          "sad": 0.07672,
+          "fg_color_mae": 21.924,
+          "fg_color_mae_raw": 21.924
+        },
+        "synthetic_multiple_objects": {
+          "mae": 0.02395,
+          "boundary_mae": 0.14875,
+          "iou": 0.91182,
+          "sad": 0.09738,
+          "fg_color_mae": 35.724,
+          "fg_color_mae_raw": 35.724
+        },
+        "synthetic_complex_boundaries": {
+          "mae": 0.00426,
+          "boundary_mae": 0.15389,
+          "iou": 0.98596,
+          "sad": 0.01732,
+          "fg_color_mae": 33.352,
+          "fg_color_mae_raw": 33.352
+        },
+        "synthetic_large_fine_details": {
+          "mae": 0.00312,
+          "boundary_mae": 0.23116,
+          "iou": 0.98974,
+          "sad": 0.01829,
+          "fg_color_mae": 26.988,
+          "fg_color_mae_raw": 26.988
+        }
+      }
+    },
+    "isnet-general-use": {
+      "spec": {
+        "key": "isnet-general-use",
+        "title": "IS-Net General",
+        "subtitle": "IS-Net DIS — مدل قدیمی (خط پایه)",
+        "description": "مدل قدیمی IS-Net که قبلاً استفاده می‌شد؛ سریع است اما در مو، خز و پس‌زمینه‌های شلوغ ضعیف‌تر از گزینه‌های جدید است.",
+        "family": "IS-Net",
+        "license": "Apache-2.0",
+        "license_note": "پروژهٔ IS-Net/DIS با مجوز Apache-2.0 منتشر شده است.",
+        "commercial_use": "yes",
+        "source_url": "https://github.com/danielgatis/rembg/releases/download/v0.0.0/isnet-general-use.onnx",
+        "homepage_url": "https://github.com/xuebinqin/DIS",
+        "backend": "onnx",
+        "input_size": 1024,
+        "requires_extra": null,
+        "size_bytes": 178648008,
+        "tags": [
+          "قدیمی",
+          "سریع"
+        ],
+        "notes": "برای مقایسه و سازگاری با نسخهٔ قبلی نگه داشته شده است.",
+        "is_default": false
+      },
+      "worker": {
+        "model": "isnet-general-use",
+        "config": "base",
+        "options": {
+          "edge_refine": "off",
+          "decontaminate": "off",
+          "matting": false,
+          "high_res": "off"
+        },
+        "hr_input_size": 1024,
+        "images": [
+          {
+            "name": "graphic_steering_wheel.jpg",
+            "stem": "graphic_steering_wheel",
+            "load_s": 0.0059,
+            "width": 836,
+            "height": 1200,
+            "pipeline_s": 1.037,
+            "alpha_mean": 0.3096,
+            "semitransparent_fraction": 0.1332,
+            "rss_mb": 772.2
+          },
+          {
+            "name": "large_product_2480x3508.png",
+            "stem": "large_product_2480x3508",
+            "load_s": 0.1419,
+            "width": 2480,
+            "height": 3508,
+            "pipeline_s": 1.4932,
+            "alpha_mean": 0.5746,
+            "semitransparent_fraction": 0.192,
+            "rss_mb": 869.5
+          },
+          {
+            "name": "multiple_glass_cups.png",
+            "stem": "multiple_glass_cups",
+            "load_s": 0.0257,
+            "width": 1024,
+            "height": 1024,
+            "pipeline_s": 1.0595,
+            "alpha_mean": 0.3116,
+            "semitransparent_fraction": 0.0783,
+            "rss_mb": 869.5
+          },
+          {
+            "name": "portrait_avatar.jpg",
+            "stem": "portrait_avatar",
+            "load_s": 0.0073,
+            "width": 799,
+            "height": 799,
+            "pipeline_s": 1.1077,
+            "alpha_mean": 0.3728,
+            "semitransparent_fraction": 0.0184,
+            "rss_mb": 869.5
+          },
+          {
+            "name": "product_cherries_complex.webp",
+            "stem": "product_cherries_complex",
+            "load_s": 0.0122,
+            "width": 1024,
+            "height": 1024,
+            "pipeline_s": 1.0333,
+            "alpha_mean": 0.3068,
+            "semitransparent_fraction": 0.0747,
+            "rss_mb": 869.5
+          },
+          {
+            "name": "product_pattern_clutter.jpg",
+            "stem": "product_pattern_clutter",
+            "load_s": 0.0055,
+            "width": 928,
+            "height": 1280,
+            "pipeline_s": 1.1003,
+            "alpha_mean": 0.4171,
+            "semitransparent_fraction": 0.3725,
+            "rss_mb": 869.5
+          },
+          {
+            "name": "product_white_bg_bottle.png",
+            "stem": "product_white_bg_bottle",
+            "load_s": 0.0191,
+            "width": 832,
+            "height": 1248,
+            "pipeline_s": 1.0374,
+            "alpha_mean": 0.3417,
+            "semitransparent_fraction": 0.0203,
+            "rss_mb": 869.5
+          },
+          {
+            "name": "public_plants_fine_detail.jpg",
+            "stem": "public_plants_fine_detail",
+            "load_s": 0.0464,
+            "width": 987,
+            "height": 1481,
+            "pipeline_s": 1.0525,
+            "alpha_mean": 0.1558,
+            "semitransparent_fraction": 0.2184,
+            "rss_mb": 869.5
+          },
+          {
+            "name": "public_portrait_hair_1.jpg",
+            "stem": "public_portrait_hair_1",
+            "load_s": 0.0012,
+            "width": 600,
+            "height": 399,
+            "pipeline_s": 1.0388,
+            "alpha_mean": 0.1614,
+            "semitransparent_fraction": 0.081,
+            "rss_mb": 869.5
+          },
+          {
+            "name": "public_portrait_hair_2.jpg",
+            "stem": "public_portrait_hair_2",
+            "load_s": 0.0028,
+            "width": 718,
+            "height": 478,
+            "pipeline_s": 1.0695,
+            "alpha_mean": 0.1265,
+            "semitransparent_fraction": 0.0202,
+            "rss_mb": 869.5
+          },
+          {
+            "name": "synthetic_hair_fur.png",
+            "stem": "synthetic_hair_fur",
+            "load_s": 0.0186,
+            "width": 1024,
+            "height": 1024,
+            "pipeline_s": 1.0345,
+            "alpha_mean": 0.0849,
+            "semitransparent_fraction": 0.0123,
+            "rss_mb": 869.5
+          },
+          {
+            "name": "synthetic_semitransparent.png",
+            "stem": "synthetic_semitransparent",
+            "load_s": 0.0188,
+            "width": 1024,
+            "height": 1024,
+            "pipeline_s": 1.0084,
+            "alpha_mean": 0.2348,
+            "semitransparent_fraction": 0.2873,
+            "rss_mb": 869.5
+          },
+          {
+            "name": "synthetic_similar_color.png",
+            "stem": "synthetic_similar_color",
+            "load_s": 0.0155,
+            "width": 1024,
+            "height": 1024,
+            "pipeline_s": 0.9925,
+            "alpha_mean": 0.1708,
+            "semitransparent_fraction": 0.008,
+            "rss_mb": 869.5
+          },
+          {
+            "name": "synthetic_multiple_objects.png",
+            "stem": "synthetic_multiple_objects",
+            "load_s": 0.0188,
+            "width": 1024,
+            "height": 1024,
+            "pipeline_s": 1.0425,
+            "alpha_mean": 0.2458,
+            "semitransparent_fraction": 0.0084,
+            "rss_mb": 869.5
+          },
+          {
+            "name": "synthetic_complex_boundaries.png",
+            "stem": "synthetic_complex_boundaries",
+            "load_s": 0.0154,
+            "width": 1024,
+            "height": 1024,
+            "pipeline_s": 1.0089,
+            "alpha_mean": 0.0288,
+            "semitransparent_fraction": 0.0022,
+            "rss_mb": 869.5
+          },
+          {
+            "name": "synthetic_large_fine_details.jpg",
+            "stem": "synthetic_large_fine_details",
+            "load_s": 0.0207,
+            "width": 2400,
+            "height": 1800,
+            "pipeline_s": 1.1121,
+            "alpha_mean": 0.1821,
+            "semitransparent_fraction": 0.006,
+            "rss_mb": 869.5
+          }
+        ],
+        "baseline_rss_mb": 407.8,
+        "load_seconds": 0.432,
+        "providers": [
+          "CPUExecutionProvider"
+        ],
+        "device": "cpu",
+        "rss_after_load_mb": 458.4,
+        "peak_rss_mb": 869.5,
+        "finished_at": "2026-12-16T09:28:45+00:00"
+      },
+      "summary": {
+        "model": "isnet-general-use",
+        "config": "base",
+        "device": "cpu",
+        "providers": [
+          "CPUExecutionProvider"
+        ],
+        "load_seconds": 0.432,
+        "peak_rss_mb": 869.5,
+        "rss_after_load_mb": 458.4,
+        "items_ok": 16,
+        "items_error": 0,
+        "avg_load_s": 0.023,
+        "avg_pipeline_s": 1.077,
+        "median_pipeline_s": 1.041,
+        "avg_pixels_mp": 1.64
+      },
+      "synthetic": {
+        "synthetic_hair_fur": {
+          "mae": 0.00464,
+          "boundary_mae": 0.23777,
+          "iou": 0.96367,
+          "sad": 0.05354,
+          "fg_color_mae": 22.852,
+          "fg_color_mae_raw": 22.852
+        },
+        "synthetic_semitransparent": {
+          "mae": 0.13687,
+          "boundary_mae": 0.5143,
+          "iou": 0.01895,
+          "sad": 1.39706,
+          "fg_color_mae": 58.479,
+          "fg_color_mae_raw": 58.479
+        },
+        "synthetic_similar_color": {
+          "mae": 0.00143,
+          "boundary_mae": 0.17842,
+          "iou": 0.99181,
+          "sad": 0.00841,
+          "fg_color_mae": 21.924,
+          "fg_color_mae_raw": 21.924
+        },
+        "synthetic_multiple_objects": {
+          "mae": 0.00087,
+          "boundary_mae": 0.11606,
+          "iou": 0.99734,
+          "sad": 0.00353,
+          "fg_color_mae": 35.724,
+          "fg_color_mae_raw": 35.724
+        },
+        "synthetic_complex_boundaries": {
+          "mae": 0.27376,
+          "boundary_mae": 0.51025,
+          "iou": 0.00018,
+          "sad": 1.11348,
+          "fg_color_mae": 33.352,
+          "fg_color_mae_raw": 33.352
+        },
+        "synthetic_large_fine_details": {
+          "mae": 0.01516,
+          "boundary_mae": 0.25271,
+          "iou": 0.92438,
+          "sad": 0.08878,
+          "fg_color_mae": 26.988,
+          "fg_color_mae_raw": 26.988
+        }
+      }
+    },
+    "birefnet-hr": {
+      "spec": {
+        "key": "birefnet-hr",
+        "title": "BiRefNet HR",
+        "subtitle": "High-Resolution BiRefNet",
+        "description": "نسخهٔ High-Resolution از BiRefNet برای تصاویر بزرگ و جزئیات ریز؛ به افزونهٔ اختیاری PyTorch نیاز دارد.",
+        "family": "BiRefNet",
+        "license": "MIT",
+        "license_note": "کد و وزن مدل با مجوز MIT منتشر شده است.",
+        "commercial_use": "yes",
+        "source_url": "https://huggingface.co/ZhengPeng7/BiRefNet_HR",
+        "homepage_url": "https://github.com/ZhengPeng7/BiRefNet",
+        "backend": "torch_birefnet",
+        "input_size": 1024,
+        "requires_extra": "hr",
+        "backend_kind": "torch_birefnet",
+        "size_bytes": 444473596,
+        "tags": [
+          "خروجی با کیفیت",
+          "نیازمند PyTorch"
+        ],
+        "notes": "برای اجرا: uv pip install -e '.[hr]' — نسخهٔ اصلی روی 2048x2048 آموزش دیده؛ با BACKLESS_HR_INPUT_SIZE=2048 کیفیت بیشینه (کندتر) فعال می‌شود.",
+        "is_default": false
+      },
+      "worker": {
+        "model": "birefnet-hr",
+        "config": "base",
+        "options": {
+          "edge_refine": "off",
+          "decontaminate": "off",
+          "matting": false,
+          "high_res": "off"
+        },
+        "hr_input_size": 1024,
+        "images": [
+          {
+            "name": "public_portrait_hair_2.jpg",
+            "stem": "public_portrait_hair_2",
+            "load_s": 0.0046,
+            "width": 718,
+            "height": 478,
+            "pipeline_s": 20.6216,
+            "alpha_mean": 0.1253,
+            "semitransparent_fraction": 0.0107,
+            "rss_mb": 4204.1
+          },
+          {
+            "name": "synthetic_hair_fur.png",
+            "stem": "synthetic_hair_fur",
+            "load_s": 0.0162,
+            "width": 1024,
+            "height": 1024,
+            "pipeline_s": 20.4712,
+            "alpha_mean": 0.0077,
+            "semitransparent_fraction": 0.1246,
+            "rss_mb": 4290.3
+          },
+          {
+            "name": "synthetic_semitransparent.png",
+            "stem": "synthetic_semitransparent",
+            "load_s": 0.0174,
+            "width": 1024,
+            "height": 1024,
+            "pipeline_s": 19.9718,
+            "alpha_mean": 0.233,
+            "semitransparent_fraction": 0.2543,
+            "rss_mb": 4290.3
+          },
+          {
+            "name": "synthetic_large_fine_details.jpg",
+            "stem": "synthetic_large_fine_details",
+            "load_s": 0.0208,
+            "width": 2400,
+            "height": 1800,
+            "pipeline_s": 20.1176,
+            "alpha_mean": 0.1815,
+            "semitransparent_fraction": 0.0639,
+            "rss_mb": 4290.3
+          }
+        ],
+        "baseline_rss_mb": 58.4,
+        "load_seconds": 4.079,
+        "providers": [
+          "PyTorch CPU"
+        ],
+        "device": "cpu",
+        "rss_after_load_mb": 1700.8,
+        "peak_rss_mb": 4290.3,
+        "finished_at": "2026-12-16T09:30:17+00:00"
+      },
+      "summary": {
+        "model": "birefnet-hr",
+        "config": "base",
+        "device": "cpu",
+        "providers": [
+          "PyTorch CPU"
+        ],
+        "load_seconds": 4.079,
+        "peak_rss_mb": 4290.3,
+        "rss_after_load_mb": 1700.8,
+        "items_ok": 4,
+        "items_error": 0,
+        "avg_load_s": 0.015,
+        "avg_pipeline_s": 20.296,
+        "median_pipeline_s": 20.294,
+        "avg_pixels_mp": 1.69
+      },
+      "synthetic": {
+        "synthetic_hair_fur": {
+          "mae": 0.08332,
+          "boundary_mae": 0.48284,
+          "iou": 0.00382,
+          "sad": 0.96147,
+          "fg_color_mae": 22.852,
+          "fg_color_mae_raw": 22.852
+        },
+        "synthetic_semitransparent": {
+          "mae": 0.16294,
+          "boundary_mae": 0.51603,
+          "iou": 0.02181,
+          "sad": 1.66322,
+          "fg_color_mae": 58.479,
+          "fg_color_mae_raw": 58.479
+        },
+        "synthetic_large_fine_details": {
+          "mae": 0.01245,
+          "boundary_mae": 0.20482,
+          "iou": 0.94561,
+          "sad": 0.07293,
+          "fg_color_mae": 26.988,
+          "fg_color_mae_raw": 26.988
+        }
+      }
+    },
+    "birefnet-hr-matting": {
+      "spec": {
+        "key": "birefnet-hr-matting",
+        "title": "BiRefNet HR-Matting",
+        "subtitle": "High-Resolution Matting BiRefNet",
+        "description": "نسخهٔ Matting از BiRefNet HR با آلفای نرم برای مو و اجسام نیمه‌شفاف؛ به افزونهٔ اختیاری PyTorch نیاز دارد.",
+        "family": "BiRefNet",
+        "license": "MIT",
+        "license_note": "کد و وزن مدل با مجوز MIT منتشر شده است.",
+        "commercial_use": "yes",
+        "source_url": "https://huggingface.co/ZhengPeng7/BiRefNet_HR-matting",
+        "homepage_url": "https://github.com/ZhengPeng7/BiRefNet",
+        "backend": "torch_birefnet",
+        "input_size": 1024,
+        "requires_extra": "hr",
+        "backend_kind": "torch_birefnet",
+        "size_bytes": 444473596,
+        "tags": [
+          "آلفا نرم",
+          "نیازمند PyTorch"
+        ],
+        "notes": "مناسب مو و لبه‌های نیمه‌شفاف؛ نیازمند افزونهٔ hr. برای کیفیت بیشینه BACKLESS_HR_INPUT_SIZE=2048 را تنظیم کنید.",
+        "is_default": false
+      },
+      "worker": {
+        "model": "birefnet-hr-matting",
+        "config": "base",
+        "options": {
+          "edge_refine": "off",
+          "decontaminate": "off",
+          "matting": false,
+          "high_res": "off"
+        },
+        "hr_input_size": 1024,
+        "images": [
+          {
+            "name": "public_portrait_hair_2.jpg",
+            "stem": "public_portrait_hair_2",
+            "load_s": 0.0064,
+            "width": 718,
+            "height": 478,
+            "pipeline_s": 19.7795,
+            "alpha_mean": 0.1252,
+            "semitransparent_fraction": 0.011,
+            "rss_mb": 4206.5
+          },
+          {
+            "name": "synthetic_hair_fur.png",
+            "stem": "synthetic_hair_fur",
+            "load_s": 0.0172,
+            "width": 1024,
+            "height": 1024,
+            "pipeline_s": 27.072,
+            "alpha_mean": 0.5199,
+            "semitransparent_fraction": 0.9988,
+            "rss_mb": 4292.9
+          },
+          {
+            "name": "synthetic_semitransparent.png",
+            "stem": "synthetic_semitransparent",
+            "load_s": 0.0424,
+            "width": 1024,
+            "height": 1024,
+            "pipeline_s": 32.3363,
+            "alpha_mean": 0.1341,
+            "semitransparent_fraction": 0.9396,
+            "rss_mb": 4292.9
+          },
+          {
+            "name": "synthetic_large_fine_details.jpg",
+            "stem": "synthetic_large_fine_details",
+            "load_s": 0.0375,
+            "width": 2400,
+            "height": 1800,
+            "pipeline_s": 32.8934,
+            "alpha_mean": 0.27,
+            "semitransparent_fraction": 1.0,
+            "rss_mb": 4303.1
+          }
+        ],
+        "baseline_rss_mb": 407.2,
+        "load_seconds": 3.233,
+        "providers": [
+          "PyTorch CPU"
+        ],
+        "device": "cpu",
+        "rss_after_load_mb": 1704.2,
+        "peak_rss_mb": 4303.1,
+        "finished_at": "2026-12-16T09:32:16+00:00"
+      },
+      "summary": {
+        "model": "birefnet-hr-matting",
+        "config": "base",
+        "device": "cpu",
+        "providers": [
+          "PyTorch CPU"
+        ],
+        "load_seconds": 3.233,
+        "peak_rss_mb": 4303.1,
+        "rss_after_load_mb": 1704.2,
+        "items_ok": 4,
+        "items_error": 0,
+        "avg_load_s": 0.026,
+        "avg_pipeline_s": 28.02,
+        "median_pipeline_s": 29.704,
+        "avg_pixels_mp": 1.69
+      },
+      "synthetic": {
+        "synthetic_hair_fur": {
+          "mae": 0.44153,
+          "boundary_mae": 0.18495,
+          "iou": 0.15493,
+          "sad": 5.09519,
+          "fg_color_mae": 22.852,
+          "fg_color_mae_raw": 22.852
+        },
+        "synthetic_semitransparent": {
+          "mae": 0.10865,
+          "boundary_mae": 0.17077,
+          "iou": 0.00163,
+          "sad": 1.10908,
+          "fg_color_mae": 58.479,
+          "fg_color_mae_raw": 58.479
+        },
+        "synthetic_large_fine_details": {
+          "mae": 0.17694,
+          "boundary_mae": 0.18793,
+          "iou": 0.7584,
+          "sad": 1.03635,
+          "fg_color_mae": 26.988,
+          "fg_color_mae_raw": 26.988
+        }
+      }
+    }
+  },
+  "synthetic_summary": {
+    "ben2": {
+      "mae_mean": 0.01826,
+      "boundary_mae_mean": 0.26351,
+      "iou_mean": 0.82611,
+      "sad_mean": 0.17324,
+      "cases": [
+        "synthetic_complex_boundaries",
+        "synthetic_hair_fur",
+        "synthetic_large_fine_details",
+        "synthetic_multiple_objects",
+        "synthetic_semitransparent",
+        "synthetic_similar_color"
+      ]
+    },
+    "birefnet-general": {
+      "mae_mean": 0.03184,
+      "boundary_mae_mean": 0.24968,
+      "iou_mean": 0.81307,
+      "sad_mean": 0.3102,
+      "cases": [
+        "synthetic_complex_boundaries",
+        "synthetic_hair_fur",
+        "synthetic_large_fine_details",
+        "synthetic_multiple_objects",
+        "synthetic_semitransparent",
+        "synthetic_similar_color"
+      ]
+    },
+    "bria-rmbg": {
+      "mae_mean": 0.0372,
+      "boundary_mae_mean": 0.26809,
+      "iou_mean": 0.79889,
+      "sad_mean": 0.34042,
+      "cases": [
+        "synthetic_complex_boundaries",
+        "synthetic_hair_fur",
+        "synthetic_large_fine_details",
+        "synthetic_multiple_objects",
+        "synthetic_semitransparent",
+        "synthetic_similar_color"
+      ]
+    },
+    "isnet-general-use": {
+      "mae_mean": 0.07212,
+      "boundary_mae_mean": 0.30158,
+      "iou_mean": 0.64939,
+      "sad_mean": 0.44413,
+      "cases": [
+        "synthetic_complex_boundaries",
+        "synthetic_hair_fur",
+        "synthetic_large_fine_details",
+        "synthetic_multiple_objects",
+        "synthetic_semitransparent",
+        "synthetic_similar_color"
+      ]
+    },
+    "birefnet-hr": {
+      "mae_mean": 0.08624,
+      "boundary_mae_mean": 0.40123,
+      "iou_mean": 0.32375,
+      "sad_mean": 0.89921,
+      "cases": [
+        "synthetic_hair_fur",
+        "synthetic_large_fine_details",
+        "synthetic_semitransparent"
+      ]
+    },
+    "birefnet-hr-matting": {
+      "mae_mean": 0.24237,
+      "boundary_mae_mean": 0.18122,
+      "iou_mean": 0.30499,
+      "sad_mean": 2.41354,
+      "cases": [
+        "synthetic_hair_fur",
+        "synthetic_large_fine_details",
+        "synthetic_semitransparent"
+      ]
+    }
+  },
+  "advanced_model": "ben2",
+  "advanced": {
+    "base": {
+      "options": {
+        "edge_refine": "off",
+        "decontaminate": "off",
+        "matting": "false",
+        "high_res": "off"
+      },
+      "worker": {
+        "model": "ben2",
+        "config": "base",
+        "options": {
+          "edge_refine": "off",
+          "decontaminate": "off",
+          "matting": false,
+          "high_res": "off"
+        },
+        "hr_input_size": 1024,
+        "images": [
+          {
+            "name": "multiple_glass_cups.png",
+            "stem": "multiple_glass_cups",
+            "load_s": 0.0556,
+            "width": 1024,
+            "height": 1024,
+            "pipeline_s": 15.281,
+            "alpha_mean": 0.3115,
+            "semitransparent_fraction": 0.0489,
+            "rss_mb": 3778.8
+          },
+          {
+            "name": "public_portrait_hair_2.jpg",
+            "stem": "public_portrait_hair_2",
+            "load_s": 0.0057,
+            "width": 718,
+            "height": 478,
+            "pipeline_s": 15.2215,
+            "alpha_mean": 0.1238,
+            "semitransparent_fraction": 0.0054,
+            "rss_mb": 3782.1
+          },
+          {
+            "name": "synthetic_hair_fur.png",
+            "stem": "synthetic_hair_fur",
+            "load_s": 0.0332,
+            "width": 1024,
+            "height": 1024,
+            "pipeline_s": 14.8403,
+            "alpha_mean": 0.0847,
+            "semitransparent_fraction": 0.0266,
+            "rss_mb": 3782.1
+          },
+          {
+            "name": "synthetic_semitransparent.png",
+            "stem": "synthetic_semitransparent",
+            "load_s": 0.0371,
+            "width": 1024,
+            "height": 1024,
+            "pipeline_s": 14.7422,
+            "alpha_mean": 0.0585,
+            "semitransparent_fraction": 0.3178,
+            "rss_mb": 3782.1
+          },
+          {
+            "name": "synthetic_large_fine_details.jpg",
+            "stem": "synthetic_large_fine_details",
+            "load_s": 0.0467,
+            "width": 2400,
+            "height": 1800,
+            "pipeline_s": 15.0842,
+            "alpha_mean": 0.1685,
+            "semitransparent_fraction": 0.0342,
+            "rss_mb": 3818.1
+          }
+        ],
+        "baseline_rss_mb": 58.4,
+        "load_seconds": 2.067,
+        "providers": [
+          "CPUExecutionProvider"
+        ],
+        "device": "cpu",
+        "rss_after_load_mb": 725.2,
+        "peak_rss_mb": 3818.1,
+        "finished_at": "2026-12-16T09:33:45+00:00"
+      },
+      "summary": {
+        "model": "ben2",
+        "config": "base",
+        "device": "cpu",
+        "providers": [
+          "CPUExecutionProvider"
+        ],
+        "load_seconds": 2.067,
+        "peak_rss_mb": 3818.1,
+        "rss_after_load_mb": 725.2,
+        "items_ok": 5,
+        "items_error": 0,
+        "avg_load_s": 0.036,
+        "avg_pipeline_s": 15.034,
+        "median_pipeline_s": 15.084,
+        "avg_pixels_mp": 1.56
+      },
+      "synthetic": {
+        "synthetic_hair_fur": {
+          "mae": 0.00574,
+          "boundary_mae": 0.24865,
+          "iou": 0.95659,
+          "sad": 0.06618,
+          "fg_color_mae": 22.852,
+          "fg_color_mae_raw": 22.852
+        },
+        "synthetic_semitransparent": {
+          "mae": 0.08763,
+          "boundary_mae": 0.28282,
+          "iou": 0.04848,
+          "sad": 0.89445,
+          "fg_color_mae": 58.479,
+          "fg_color_mae_raw": 58.479
+        },
+        "synthetic_large_fine_details": {
+          "mae": 0.00449,
+          "boundary_mae": 0.24822,
+          "iou": 0.98544,
+          "sad": 0.0263,
+          "fg_color_mae": 26.988,
+          "fg_color_mae_raw": 26.988
+        }
+      }
+    },
+    "edge_refine": {
+      "options": {
+        "edge_refine": "on",
+        "decontaminate": "off",
+        "matting": "false",
+        "high_res": "off"
+      },
+      "worker": {
+        "model": "ben2",
+        "config": "edge_refine",
+        "options": {
+          "edge_refine": "on",
+          "decontaminate": "off",
+          "matting": false,
+          "high_res": "off"
+        },
+        "hr_input_size": 1024,
+        "images": [
+          {
+            "name": "multiple_glass_cups.png",
+            "stem": "multiple_glass_cups",
+            "load_s": 0.0539,
+            "width": 1024,
+            "height": 1024,
+            "pipeline_s": 15.3568,
+            "alpha_mean": 0.3114,
+            "semitransparent_fraction": 0.0588,
+            "rss_mb": 3791.6
+          },
+          {
+            "name": "public_portrait_hair_2.jpg",
+            "stem": "public_portrait_hair_2",
+            "load_s": 0.0054,
+            "width": 718,
+            "height": 478,
+            "pipeline_s": 14.8242,
+            "alpha_mean": 0.124,
+            "semitransparent_fraction": 0.0081,
+            "rss_mb": 3837.2
+          },
+          {
+            "name": "synthetic_hair_fur.png",
+            "stem": "synthetic_hair_fur",
+            "load_s": 0.0325,
+            "width": 1024,
+            "height": 1024,
+            "pipeline_s": 15.0884,
+            "alpha_mean": 0.0846,
+            "semitransparent_fraction": 0.0307,
+            "rss_mb": 3837.2
+          },
+          {
+            "name": "synthetic_semitransparent.png",
+            "stem": "synthetic_semitransparent",
+            "load_s": 0.0391,
+            "width": 1024,
+            "height": 1024,
+            "pipeline_s": 14.5214,
+            "alpha_mean": 0.0584,
+            "semitransparent_fraction": 0.3237,
+            "rss_mb": 3837.2
+          },
+          {
+            "name": "synthetic_large_fine_details.jpg",
+            "stem": "synthetic_large_fine_details",
+            "load_s": 0.0519,
+            "width": 2400,
+            "height": 1800,
+            "pipeline_s": 15.341,
+            "alpha_mean": 0.1685,
+            "semitransparent_fraction": 0.037,
+            "rss_mb": 3857.7
+          }
+        ],
+        "baseline_rss_mb": 382.5,
+        "load_seconds": 2.293,
+        "providers": [
+          "CPUExecutionProvider"
+        ],
+        "device": "cpu",
+        "rss_after_load_mb": 721.7,
+        "peak_rss_mb": 3857.7,
+        "finished_at": "2026-12-16T09:35:07+00:00"
+      },
+      "summary": {
+        "model": "ben2",
+        "config": "edge_refine",
+        "device": "cpu",
+        "providers": [
+          "CPUExecutionProvider"
+        ],
+        "load_seconds": 2.293,
+        "peak_rss_mb": 3857.7,
+        "rss_after_load_mb": 721.7,
+        "items_ok": 5,
+        "items_error": 0,
+        "avg_load_s": 0.037,
+        "avg_pipeline_s": 15.026,
+        "median_pipeline_s": 15.088,
+        "avg_pixels_mp": 1.56
+      },
+      "synthetic": {
+        "synthetic_hair_fur": {
+          "mae": 0.00587,
+          "boundary_mae": 0.24104,
+          "iou": 0.95949,
+          "sad": 0.06772,
+          "fg_color_mae": 22.852,
+          "fg_color_mae_raw": 22.852
+        },
+        "synthetic_semitransparent": {
+          "mae": 0.08697,
+          "boundary_mae": 0.28007,
+          "iou": 0.05047,
+          "sad": 0.88772,
+          "fg_color_mae": 58.479,
+          "fg_color_mae_raw": 58.479
+        },
+        "synthetic_large_fine_details": {
+          "mae": 0.00464,
+          "boundary_mae": 0.23785,
+          "iou": 0.98768,
+          "sad": 0.02715,
+          "fg_color_mae": 26.988,
+          "fg_color_mae_raw": 26.988
+        }
+      }
+    },
+    "decontaminate": {
+      "options": {
+        "edge_refine": "off",
+        "decontaminate": "on",
+        "matting": "false",
+        "high_res": "off"
+      },
+      "worker": {
+        "model": "ben2",
+        "config": "decontaminate",
+        "options": {
+          "edge_refine": "off",
+          "decontaminate": "on",
+          "matting": false,
+          "high_res": "off"
+        },
+        "hr_input_size": 1024,
+        "images": [
+          {
+            "name": "multiple_glass_cups.png",
+            "stem": "multiple_glass_cups",
+            "load_s": 0.0554,
+            "width": 1024,
+            "height": 1024,
+            "pipeline_s": 16.0768,
+            "alpha_mean": 0.3115,
+            "semitransparent_fraction": 0.0489,
+            "rss_mb": 3802.8
+          },
+          {
+            "name": "public_portrait_hair_2.jpg",
+            "stem": "public_portrait_hair_2",
+            "load_s": 0.0051,
+            "width": 718,
+            "height": 478,
+            "pipeline_s": 15.0474,
+            "alpha_mean": 0.1238,
+            "semitransparent_fraction": 0.0054,
+            "rss_mb": 3933.2
+          },
+          {
+            "name": "synthetic_hair_fur.png",
+            "stem": "synthetic_hair_fur",
+            "load_s": 0.0324,
+            "width": 1024,
+            "height": 1024,
+            "pipeline_s": 15.0335,
+            "alpha_mean": 0.0847,
+            "semitransparent_fraction": 0.0266,
+            "rss_mb": 3941.2
+          },
+          {
+            "name": "synthetic_semitransparent.png",
+            "stem": "synthetic_semitransparent",
+            "load_s": 0.0333,
+            "width": 1024,
+            "height": 1024,
+            "pipeline_s": 14.9433,
+            "alpha_mean": 0.0585,
+            "semitransparent_fraction": 0.3178,
+            "rss_mb": 3941.2
+          },
+          {
+            "name": "synthetic_large_fine_details.jpg",
+            "stem": "synthetic_large_fine_details",
+            "load_s": 0.0377,
+            "width": 2400,
+            "height": 1800,
+            "pipeline_s": 15.887,
+            "alpha_mean": 0.1685,
+            "semitransparent_fraction": 0.0342,
+            "rss_mb": 3978.5
+          }
+        ],
+        "baseline_rss_mb": 383.4,
+        "load_seconds": 2.331,
+        "providers": [
+          "CPUExecutionProvider"
+        ],
+        "device": "cpu",
+        "rss_after_load_mb": 725.3,
+        "peak_rss_mb": 3978.5,
+        "finished_at": "2026-12-16T09:36:29+00:00"
+      },
+      "summary": {
+        "model": "ben2",
+        "config": "decontaminate",
+        "device": "cpu",
+        "providers": [
+          "CPUExecutionProvider"
+        ],
+        "load_seconds": 2.331,
+        "peak_rss_mb": 3978.5,
+        "rss_after_load_mb": 725.3,
+        "items_ok": 5,
+        "items_error": 0,
+        "avg_load_s": 0.033,
+        "avg_pipeline_s": 15.398,
+        "median_pipeline_s": 15.047,
+        "avg_pixels_mp": 1.56
+      },
+      "synthetic": {
+        "synthetic_hair_fur": {
+          "mae": 0.00574,
+          "boundary_mae": 0.24865,
+          "iou": 0.95659,
+          "sad": 0.06618,
+          "fg_color_mae": 11.605,
+          "fg_color_mae_raw": 22.852
+        },
+        "synthetic_semitransparent": {
+          "mae": 0.08763,
+          "boundary_mae": 0.28282,
+          "iou": 0.04848,
+          "sad": 0.89445,
+          "fg_color_mae": 50.979,
+          "fg_color_mae_raw": 58.479
+        },
+        "synthetic_large_fine_details": {
+          "mae": 0.00449,
+          "boundary_mae": 0.24822,
+          "iou": 0.98544,
+          "sad": 0.0263,
+          "fg_color_mae": 9.81,
+          "fg_color_mae_raw": 26.988
+        }
+      }
+    },
+    "edge_and_decontaminate": {
+      "options": {
+        "edge_refine": "on",
+        "decontaminate": "on",
+        "matting": "false",
+        "high_res": "off"
+      },
+      "worker": {
+        "model": "ben2",
+        "config": "edge_and_decontaminate",
+        "options": {
+          "edge_refine": "on",
+          "decontaminate": "on",
+          "matting": false,
+          "high_res": "off"
+        },
+        "hr_input_size": 1024,
+        "images": [
+          {
+            "name": "multiple_glass_cups.png",
+            "stem": "multiple_glass_cups",
+            "load_s": 0.054,
+            "width": 1024,
+            "height": 1024,
+            "pipeline_s": 16.8539,
+            "alpha_mean": 0.3114,
+            "semitransparent_fraction": 0.0588,
+            "rss_mb": 3779.9
+          },
+          {
+            "name": "public_portrait_hair_2.jpg",
+            "stem": "public_portrait_hair_2",
+            "load_s": 0.0056,
+            "width": 718,
+            "height": 478,
+            "pipeline_s": 15.344,
+            "alpha_mean": 0.124,
+            "semitransparent_fraction": 0.0081,
+            "rss_mb": 3917.4
+          },
+          {
+            "name": "synthetic_hair_fur.png",
+            "stem": "synthetic_hair_fur",
+            "load_s": 0.0369,
+            "width": 1024,
+            "height": 1024,
+            "pipeline_s": 15.1595,
+            "alpha_mean": 0.0846,
+            "semitransparent_fraction": 0.0307,
+            "rss_mb": 3941.8
+          },
+          {
+            "name": "synthetic_semitransparent.png",
+            "stem": "synthetic_semitransparent",
+            "load_s": 0.0314,
+            "width": 1024,
+            "height": 1024,
+            "pipeline_s": 14.8911,
+            "alpha_mean": 0.0584,
+            "semitransparent_fraction": 0.3237,
+            "rss_mb": 3991.8
+          },
+          {
+            "name": "synthetic_large_fine_details.jpg",
+            "stem": "synthetic_large_fine_details",
+            "load_s": 0.0481,
+            "width": 2400,
+            "height": 1800,
+            "pipeline_s": 16.048,
+            "alpha_mean": 0.1685,
+            "semitransparent_fraction": 0.037,
+            "rss_mb": 3992.2
+          }
+        ],
+        "baseline_rss_mb": 383.4,
+        "load_seconds": 2.263,
+        "providers": [
+          "CPUExecutionProvider"
+        ],
+        "device": "cpu",
+        "rss_after_load_mb": 722.1,
+        "peak_rss_mb": 3992.2,
+        "finished_at": "2026-12-16T09:37:52+00:00"
+      },
+      "summary": {
+        "model": "ben2",
+        "config": "edge_and_decontaminate",
+        "device": "cpu",
+        "providers": [
+          "CPUExecutionProvider"
+        ],
+        "load_seconds": 2.263,
+        "peak_rss_mb": 3992.2,
+        "rss_after_load_mb": 722.1,
+        "items_ok": 5,
+        "items_error": 0,
+        "avg_load_s": 0.035,
+        "avg_pipeline_s": 15.659,
+        "median_pipeline_s": 15.344,
+        "avg_pixels_mp": 1.56
+      },
+      "synthetic": {
+        "synthetic_hair_fur": {
+          "mae": 0.00587,
+          "boundary_mae": 0.24104,
+          "iou": 0.95949,
+          "sad": 0.06772,
+          "fg_color_mae": 11.023,
+          "fg_color_mae_raw": 22.852
+        },
+        "synthetic_semitransparent": {
+          "mae": 0.08697,
+          "boundary_mae": 0.28007,
+          "iou": 0.05047,
+          "sad": 0.88772,
+          "fg_color_mae": 48.255,
+          "fg_color_mae_raw": 58.479
+        },
+        "synthetic_large_fine_details": {
+          "mae": 0.00464,
+          "boundary_mae": 0.23785,
+          "iou": 0.98768,
+          "sad": 0.02715,
+          "fg_color_mae": 10.18,
+          "fg_color_mae_raw": 26.988
+        }
+      }
+    },
+    "matting": {
+      "options": {
+        "edge_refine": "off",
+        "decontaminate": "off",
+        "matting": "true",
+        "high_res": "off"
+      },
+      "worker": {
+        "model": "ben2",
+        "config": "matting",
+        "options": {
+          "edge_refine": "off",
+          "decontaminate": "off",
+          "matting": true,
+          "high_res": "off"
+        },
+        "hr_input_size": 1024,
+        "images": [
+          {
+            "name": "synthetic_hair_fur.png",
+            "stem": "synthetic_hair_fur",
+            "load_s": 0.0367,
+            "width": 1024,
+            "height": 1024,
+            "pipeline_s": 16.063,
+            "alpha_mean": 0.0835,
+            "semitransparent_fraction": 0.0036,
+            "rss_mb": 3790.9
+          },
+          {
+            "name": "synthetic_semitransparent.png",
+            "stem": "synthetic_semitransparent",
+            "load_s": 0.0327,
+            "width": 1024,
+            "height": 1024,
+            "pipeline_s": 24.9433,
+            "alpha_mean": 0.0164,
+            "semitransparent_fraction": 0.0653,
+            "rss_mb": 3916.2
+          },
+          {
+            "name": "public_portrait_hair_2.jpg",
+            "stem": "public_portrait_hair_2",
+            "load_s": 0.0049,
+            "width": 718,
+            "height": 478,
+            "pipeline_s": 14.4007,
+            "alpha_mean": 0.124,
+            "semitransparent_fraction": 0.0041,
+            "rss_mb": 3935.7
+          }
+        ],
+        "baseline_rss_mb": 383.4,
+        "load_seconds": 2.096,
+        "providers": [
+          "CPUExecutionProvider"
+        ],
+        "device": "cpu",
+        "rss_after_load_mb": 721.2,
+        "peak_rss_mb": 3935.7,
+        "finished_at": "2026-12-16T09:38:52+00:00"
+      },
+      "summary": {
+        "model": "ben2",
+        "config": "matting",
+        "device": "cpu",
+        "providers": [
+          "CPUExecutionProvider"
+        ],
+        "load_seconds": 2.096,
+        "peak_rss_mb": 3935.7,
+        "rss_after_load_mb": 721.2,
+        "items_ok": 3,
+        "items_error": 0,
+        "avg_load_s": 0.025,
+        "avg_pipeline_s": 18.469,
+        "median_pipeline_s": 16.063,
+        "avg_pixels_mp": 0.81
+      },
+      "synthetic": {
+        "synthetic_hair_fur": {
+          "mae": 0.00522,
+          "boundary_mae": 0.27612,
+          "iou": 0.9604,
+          "sad": 0.06019,
+          "fg_color_mae": 22.852,
+          "fg_color_mae_raw": 22.852
+        },
+        "synthetic_semitransparent": {
+          "mae": 0.09153,
+          "boundary_mae": 0.3536,
+          "iou": 0.0,
+          "sad": 0.93434,
+          "fg_color_mae": 58.479,
+          "fg_color_mae_raw": 58.479
+        }
+      }
+    },
+    "tiled_high_res": {
+      "options": {
+        "edge_refine": "off",
+        "decontaminate": "off",
+        "matting": "false",
+        "high_res": "on"
+      },
+      "worker": {
+        "model": "ben2",
+        "config": "tiled_high_res",
+        "options": {
+          "edge_refine": "off",
+          "decontaminate": "off",
+          "matting": false,
+          "high_res": "on"
+        },
+        "hr_input_size": 1024,
+        "images": [
+          {
+            "name": "synthetic_large_fine_details.jpg",
+            "stem": "synthetic_large_fine_details",
+            "load_s": 0.0576,
+            "width": 2400,
+            "height": 1800,
+            "pipeline_s": 98.6399,
+            "alpha_mean": 0.167,
+            "semitransparent_fraction": 0.0868,
+            "rss_mb": 3955.2
+          },
+          {
+            "name": "large_product_2480x3508.png",
+            "stem": "large_product_2480x3508",
+            "load_s": 0.265,
+            "width": 2480,
+            "height": 3508,
+            "pipeline_s": 185.5526,
+            "alpha_mean": 0.4901,
+            "semitransparent_fraction": 0.3133,
+            "rss_mb": 4151.8
+          }
+        ],
+        "baseline_rss_mb": 383.4,
+        "load_seconds": 1.987,
+        "providers": [
+          "CPUExecutionProvider"
+        ],
+        "device": "cpu",
+        "rss_after_load_mb": 729.9,
+        "peak_rss_mb": 4151.8,
+        "finished_at": "2026-12-16T09:43:42+00:00"
+      },
+      "summary": {
+        "model": "ben2",
+        "config": "tiled_high_res",
+        "device": "cpu",
+        "providers": [
+          "CPUExecutionProvider"
+        ],
+        "load_seconds": 1.987,
+        "peak_rss_mb": 4151.8,
+        "rss_after_load_mb": 729.9,
+        "items_ok": 2,
+        "items_error": 0,
+        "avg_load_s": 0.161,
+        "avg_pipeline_s": 142.096,
+        "median_pipeline_s": 142.096,
+        "avg_pixels_mp": 6.51
+      },
+      "synthetic": {
+        "synthetic_large_fine_details": {
+          "mae": 0.0117,
+          "boundary_mae": 0.22349,
+          "iou": 0.96759,
+          "sad": 0.06855,
+          "fg_color_mae": 26.988,
+          "fg_color_mae_raw": 26.988
+        }
+      }
+    }
+  }
+}

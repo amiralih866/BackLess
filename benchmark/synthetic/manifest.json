@@ -1,0 +1,40 @@
+{
+  "cases": [
+    {
+      "name": "synthetic_hair_fur",
+      "file": "images/synthetic_hair_fur.png",
+      "kind": "hair_fur",
+      "alpha": "gt/synthetic_hair_fur_alpha.png"
+    },
+    {
+      "name": "synthetic_semitransparent",
+      "file": "images/synthetic_semitransparent.png",
+      "kind": "semitransparent",
+      "alpha": "gt/synthetic_semitransparent_alpha.png"
+    },
+    {
+      "name": "synthetic_similar_color",
+      "file": "images/synthetic_similar_color.png",
+      "kind": "similar_color",
+      "alpha": "gt/synthetic_similar_color_alpha.png"
+    },
+    {
+      "name": "synthetic_multiple_objects",
+      "file": "images/synthetic_multiple_objects.png",
+      "kind": "multiple_objects",
+      "alpha": "gt/synthetic_multiple_objects_alpha.png"
+    },
+    {
+      "name": "synthetic_complex_boundaries",
+      "file": "images/synthetic_complex_boundaries.png",
+      "kind": "complex_boundaries",
+      "alpha": "gt/synthetic_complex_boundaries_alpha.png"
+    },
+    {
+      "name": "synthetic_large_fine_details",
+      "file": "images/synthetic_large_fine_details.jpg",
+      "kind": "large_fine_details",
+      "alpha": "gt/synthetic_large_fine_details_alpha.png"
+    }
+  ]
+}

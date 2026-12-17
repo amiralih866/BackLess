@@ -49,6 +49,29 @@
       </div>
     </header>
 
+    <nav class="view-tabs" role="tablist" aria-label="حالت کار">
+      <button id="tabReview" class="view-tab active" type="button" role="tab" aria-selected="true" aria-controls="reviewPanel">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="3" width="18" height="18" rx="4"></rect>
+          <circle cx="8.5" cy="8.5" r="1.5"></circle>
+          <path d="m21 15-4.5-4.5L7 20"></path>
+        </svg>
+        مرور تکی
+      </button>
+      <button id="tabBulk" class="view-tab" type="button" role="tab" aria-selected="false" aria-controls="bulkPanel">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="3" width="7" height="7" rx="2"></rect>
+          <rect x="14" y="3" width="7" height="7" rx="2"></rect>
+          <rect x="3" y="14" width="7" height="7" rx="2"></rect>
+          <path d="M17.5 14v7M14 17.5h7"></path>
+        </svg>
+        تغییر گروهی
+        <span class="tab-tag">Bulk Change</span>
+        <span id="bulkTabStatus" class="tab-status hidden"></span>
+      </button>
+    </nav>
+
+    <div id="reviewPanel" class="tab-panel" role="tabpanel" aria-labelledby="tabReview">
     <section class="progress-card">
       <div class="progress-top">
         <div class="progress-labels">
@@ -149,6 +172,141 @@
         <div id="queueList" class="queue-list"></div>
       </aside>
     </main>
+    </div>
+
+    <section id="bulkPanel" class="tab-panel hidden" role="tabpanel" aria-labelledby="tabBulk">
+      <div id="bulkPlanner" class="bulk-planner">
+        <div class="bulk-toolbar card">
+          <div class="bulk-toolbar-head">
+            <div class="bulk-toolbar-title">
+              <h2>تغییر گروهی تصاویر</h2>
+              <p>تصاویر را انتخاب کنید، برای هر کدام حذف پس‌زمینه یا کپی بدون تغییر را مشخص کنید و مدل را انتخاب کنید.</p>
+            </div>
+            <div class="bulk-selection-bar">
+              <span id="bulkSelectedCount" class="bulk-selected-count">۰ انتخاب‌شده</span>
+              <button id="bulkSelectAllBtn" class="btn ghost btn-sm" type="button">انتخاب همه</button>
+              <button id="bulkClearBtn" class="btn ghost btn-sm" type="button">پاک کردن</button>
+            </div>
+          </div>
+
+          <div class="bulk-filter-row">
+            <span class="bulk-control-label">فیلتر وضعیت</span>
+            <div id="bulkFilters" class="bulk-filters" role="group" aria-label="فیلتر وضعیت تصاویر برای تغییر گروهی"></div>
+          </div>
+
+          <div class="bulk-controls">
+            <div class="bulk-control-block">
+              <span class="bulk-control-label">عملیات انتخاب‌شده‌ها</span>
+              <div class="seg-control" role="group" aria-label="عملیات تصاویر انتخاب‌شده">
+                <button id="bulkActionRemove" class="seg-btn active" type="button" aria-pressed="true">حذف پس‌زمینه</button>
+                <button id="bulkActionCopy" class="seg-btn" type="button" aria-pressed="false">کپی بدون تغییر</button>
+              </div>
+            </div>
+
+            <label class="bulk-model-control" for="bulkModelSelect">
+              <span class="bulk-control-label">مدل حذف پس‌زمینه</span>
+              <select id="bulkModelSelect" class="model-select" aria-label="مدل حذف پس‌زمینه برای تغییر گروهی"></select>
+            </label>
+
+            <div class="bulk-control-actions">
+              <button id="bulkStartBtn" class="btn primary" type="button" disabled>
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M6 4.5v15l13-7.5-13-7.5Z"></path>
+                </svg>
+                شروع صف
+                <span id="bulkStartCount" class="bulk-start-count">۰</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="bulk-keyhints" aria-label="راهنمای کلیدهای میان‌بر">
+            <span><kbd>←</kbd><kbd>→</kbd><kbd>↑</kbd><kbd>↓</kbd> حرکت</span>
+            <span><kbd>Space</kbd> انتخاب</span>
+            <span><kbd>Shift</kbd> + جهت‌ها: انتخاب بازه</span>
+            <span><kbd>A</kbd> انتخاب همه</span>
+            <span><kbd>R</kbd> حذف پس‌زمینه</span>
+            <span><kbd>C</kbd> کپی بدون تغییر</span>
+          </div>
+        </div>
+
+        <div id="bulkEmpty" class="bulk-empty card hidden">
+          <div class="state-icon">🗂️</div>
+          <h2>تصویری برای نمایش نیست</h2>
+          <p>ابتدا تصاویر را در پوشه <span class="mono">media</span> قرار دهید و بازخوانی کنید.</p>
+          <button id="bulkEmptyRescanBtn" class="btn secondary" type="button">بازخوانی پوشه</button>
+        </div>
+
+        <div id="bulkGrid" class="bulk-grid" role="group" aria-label="شبکه تصاویر برای انتخاب"></div>
+        <div id="bulkFilterEmpty" class="bulk-filter-empty card hidden">تصویری با این فیلتر وجود ندارد.</div>
+      </div>
+
+      <section id="bulkRunPanel" class="bulk-run card hidden" aria-live="polite">
+        <div class="bulk-run-head">
+          <div class="bulk-run-heading">
+            <span class="eyebrow">صف تغییر گروهی</span>
+            <h2 id="bulkRunTitle">در حال آماده‌سازی…</h2>
+          </div>
+          <div class="bulk-run-meta">
+            <span id="bulkModelState" class="bulk-model-chip hidden"></span>
+            <span id="bulkRunPercent" class="progress-percent">۰٪</span>
+          </div>
+        </div>
+
+        <div class="bulk-run-progress">
+          <div class="bulk-run-topline">
+            <span id="bulkRunText">۰ از ۰ تصویر</span>
+            <span id="bulkRunSub" class="bulk-run-sub"></span>
+          </div>
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="bulkProgressTrack">
+            <div id="bulkProgressBar" class="progress-bar"></div>
+          </div>
+        </div>
+
+        <div class="bulk-compare">
+          <figure class="bulk-pane">
+            <figcaption class="bulk-pane-head">
+              <span>فایل اصلی</span>
+              <span id="bulkOriginalName" class="bulk-pane-name" dir="ltr"></span>
+            </figcaption>
+            <div class="bulk-pane-stage bulk-pane-original">
+              <img id="bulkOriginalImage" class="bulk-compare-img hidden" alt="" draggable="false">
+              <div id="bulkOriginalEmpty" class="bulk-pane-empty">در انتظار شروع…</div>
+            </div>
+          </figure>
+          <figure class="bulk-pane">
+            <figcaption class="bulk-pane-head">
+              <span id="bulkResultLabel">آخرین نتیجه</span>
+              <span id="bulkResultName" class="bulk-pane-name" dir="ltr"></span>
+            </figcaption>
+            <div class="bulk-pane-stage bulk-pane-result">
+              <img id="bulkResultImage" class="bulk-compare-img hidden" alt="" draggable="false">
+              <div id="bulkResultEmpty" class="bulk-pane-empty">
+                <span class="spinner small" aria-hidden="true"></span>
+                <span id="bulkResultEmptyText">در انتظار اولین نتیجه…</span>
+              </div>
+            </div>
+          </figure>
+        </div>
+
+        <div class="bulk-current-row">
+          <div class="bulk-current-info">
+            <span id="bulkCurrentSpinner" class="spinner small" aria-hidden="true"></span>
+            <span id="bulkCurrentText" class="bulk-current-text">آماده…</span>
+          </div>
+          <button id="bulkCancelBtn" class="btn ghost danger btn-sm" type="button">توقف صف</button>
+        </div>
+
+        <div id="bulkQueueList" class="bulk-queue-list" aria-label="اقلام صف"></div>
+
+        <div id="bulkRunFooter" class="bulk-run-footer hidden">
+          <p id="bulkRunSummary" class="bulk-run-summary"></p>
+          <div class="bulk-run-actions">
+            <button id="bulkBackToGridBtn" class="btn secondary" type="button">انتخاب تصاویر جدید</button>
+            <button id="bulkGoReviewBtn" class="btn ghost" type="button">رفتن به مرور تکی</button>
+          </div>
+        </div>
+      </section>
+    </section>
   </div>
 
   <div id="modelModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modelModalTitle">
